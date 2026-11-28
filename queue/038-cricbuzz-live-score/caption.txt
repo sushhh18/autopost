@@ -1,0 +1,17 @@
+Stream pe ball abhi aayi bhi nahi, aur score app pe FOUR! 🏏⚡ Ye spoiler aata kaise hai?
+
+1. Stadium mein scorer har ball ke baad entry karta hai: over, run, wicket
+2. Ye entry ek chhota message hai, bas kuch sau bytes. Video ka 1 second lakhon bytes
+3. Video ko compress, tukdon mein baantna aur duniya bhar bhejna padta hai. Har step pe kuch second
+4. Problem: crore-on phones har second poochein "score kya hua?" to server down
+5. Hal 1: cache + CDN. Server ek baar likhe, paas wala CDN copy de
+6. Hal 2: push (WebSocket). Nayi ball pe server khud batata hai
+7. Poora scorecard nahi, sirf badlav bhejo: data kam, speed zyada
+
+Note: ye general system design concept hai, kisi app ka confirmed internal setup nahi. Video delay ke seconds illustration hain.
+Sources: Indian Television / Comscore (Cricbuzz, IPL 2025 ~2.5 crore daily users), Sportmonks (live score data flow)
+
+Us dost ko bhejo jo stream aur score dono saath dekhta hai 👇
+Follow @scaleit__up
+
+#cricket #systemdesign #ipl #trending #viral

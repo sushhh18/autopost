@@ -1,0 +1,2 @@
+Stream se pehle score kaise aata hai? Live score ka system design 🏏 #shorts
+Scorer ki entry, chhota message, CDN aur WebSocket push. Live score apps stream se tez kyun hote hain, 3D mein. General system design concept.
