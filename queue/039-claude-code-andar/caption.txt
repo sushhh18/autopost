@@ -1,0 +1,18 @@
+AI coding agent ke andar kya chalta hai? Claude Code ka loop 3D mein 🤖⚙️
+
+1. Agent = ek loop: samjho → karo → check. Jab tak kaam poora na ho
+2. Do hisse: model (sochta hai) + tools (kaam karte hain)
+3. Tools: file padhna (Read), badalna (Edit), code search, terminal command (Bash), web search
+4. Har tool ka result wapas model ke paas, wahi agla step decide karta hai = agentic loop
+5. Context window limited hai. Bhar jaaye to purani baaton ka summary
+6. CLAUDE.md: project ke niyam, har session ki shuruaat mein padhe jaate hain
+7. Safety: file edit se pehle checkpoint (rewind kar sakte ho) + permissions
+8. Bade kaam ke liye subagents, jo sirf summary laate hain
+
+Note: ye official Claude Code docs pe based simple overview hai. Visuals illustration hain.
+Source: Claude Code docs, "How Claude Code works" (code.claude.com/docs)
+
+Us dost ko bhejo jo abhi bhi code copy paste karta hai 👇
+Follow @scaleit__up
+
+#ai #coding #claudecode #trending #viral

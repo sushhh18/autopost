@@ -1,0 +1,2 @@
+AI coding agent kaise kaam karta hai? Claude Code ke andar 🤖 #shorts
+Agentic loop, tools, context window, CLAUDE.md, checkpoints aur subagents. Official docs pe based simple overview, 3D mein.
