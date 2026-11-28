@@ -1,0 +1,18 @@
+Tumhare ek AI sawaal ke peeche khada hai ek MONSTER 🔥🤖
+
+1. GPU = chip jo hazaaron calculations ek saath karti hai. AI ko yahi chahiye
+2. xAI Colossus (Memphis, 2024): sirf 122 din mein 1 lakh GPUs ka supercomputer
+3. 1 lakh GPUs ek ke upar ek (har ek ~4 cm maan ke) = ~4 km ooncha stack, Burj Khalifa (828 m) se ~5 guna
+4. Colossus 2: Epoch AI ke andaaze se H100 jaise ~15 lakh GPUs ki taakat
+5. Bijli: ~1.2 gigawatt, ek bade nuclear reactor jitni
+6. Itni garmi ki chips paani ki pipes se thandi hoti hain (liquid cooling)
+7. OpenAI: ek average ChatGPT query ~0.34 Wh = oven ka ~1 second
+8. Par roz arabon sawaal, isliye nuclear, gas turbines, aur space data centers ki taiyaari
+
+Note: GPU stack ek illustration hai (4 cm/GPU assumption).
+Sources: Fortune, Tom's Hardware, Epoch AI, OpenAI (Sam Altman blog via DCD/TechRadar)
+
+Us dost ko bhejo jo din bhar AI se baat karta hai 👇
+Follow @scaleit__up
+
+#ai #chatgpt #nvidia #3danimation #trending
