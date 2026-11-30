@@ -2,10 +2,15 @@ name: Post next reel
 
 on:
   schedule:
-    # 11:23 IST every day (05:53 UTC) + backup at 12:47 IST (07:17 UTC) in case GitHub drops/delays the first.
-    # The guard step below makes sure only ONE reel goes out per IST day, and never after 6 PM IST.
+    # 11:23 IST every day (05:53 UTC) + backups at 12:47, 14:11, 15:37, 16:59 and 18:23 IST,
+    # because GitHub sometimes drops or delays scheduled runs by hours.
+    # The guard step below makes sure only ONE reel goes out per IST day, and never after 9 PM IST.
     - cron: "53 5 * * *"
     - cron: "17 7 * * *"
+    - cron: "41 8 * * *"
+    - cron: "7 10 * * *"
+    - cron: "29 11 * * *"
+    - cron: "53 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -45,7 +50,7 @@ jobs:
           skip = ''
           if today:
               skip = f"already posted today: {today[-1]}"
-          elif now.hour >= 18:
+          elif now.hour >= 21:
               skip = f"too late in the day ({now:%H:%M} IST), will post tomorrow"
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write(f"skip={'1' if skip else ''}\n")
