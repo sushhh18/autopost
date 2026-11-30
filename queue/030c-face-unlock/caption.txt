@@ -1,0 +1,17 @@
+Judwa bhai ne phone khol liya, par photo se nahi khula? 👀🔓 Face unlock ka raaz
+
+1. Photo flat hoti hai, chehra nahi: phone ko depth chahiye
+2. TrueDepth camera 30,000+ invisible infrared dots chehre pe phenkta hai
+3. Dots kahan gire, isse chehre ka 3D naksha (depth map) banta hai, saath mein infrared photo bhi
+4. Naksha numbers ki list ban jaata hai, jo phone ke secure hisse (Secure Enclave) mein lock rehti hai aur phone se bahar nahi jaati
+5. Har unlock pe naye numbers purane se compare hote hain. Random insaan ka chance: 10 lakh mein 1 se kam
+6. Judwa, milte-julte bhai-behen aur 13 saal se chhote bachchon ke liye chance zyada (Apple khud kehta hai, unke liye passcode)
+7. Aankhen band ya dhyaan kahin aur? Nahi khulega. 5 galat try ke baad passcode
+
+Note: example iPhone Face ID ka hai. Visuals aur kirdaar illustration hain.
+Sources: Apple Support "About Face ID advanced technology", Apple Face ID Security Guide
+
+Tumhare ghar mein koi judwa hai? Comment karo 👇
+Follow @scaleit__up
+
+#faceid #iphone #cybersecurity #trending #viral
