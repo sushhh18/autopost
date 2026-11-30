@@ -1,0 +1,17 @@
+Shaadi ke shor mein bhi Shazam ne kuch hi second mein gaana kaise pakad liya? 🎶🔍
+
+1. Mic sirf ek wave record karta hai
+2. Wave ka naksha banta hai (spectrogram): time, sur aur brightness
+3. Sirf sabse bright points bachte hain, aasmaan ke taaron jaise
+4. Do taaron ki jodi = 3 numbers (sur 1, sur 2, gap) = fingerprint code
+5. Laakhon gaanon ke codes pehle se index mein save hain
+6. Twist: sahi gaane mein har match ka time difference same aata hai (jaise 62-2 = 60, 63-3 = 60)
+7. Shor? Research paper ke mutabik bahut shor mein sirf 1-2% codes line up hon to bhi match mil jaata hai
+
+Note: ye Shazam ke 2003 research paper (Avery Wang) pe based general concept hai. Aaj ka system badal chuka ho sakta hai. Screen ke numbers example hain.
+Sources: Wang, "An Industrial-Strength Audio Search Algorithm" (ISMIR 2003), Apple Newsroom (Nov 2024: 100 billion+ recognitions)
+
+Tumne last kaunsa gaana Shazam kiya tha? Comment karo 👇
+Follow @scaleit__up
+
+#shazam #systemdesign #tech #trending #viral
