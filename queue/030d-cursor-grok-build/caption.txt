@@ -1,0 +1,22 @@
+Cursor ab "Grok Build" ban gaya! 7 December se @Cursor nahi, @Build tag karna hoga 🧑‍🍳🤖
+
+Kya hua:
+- 30 Nov (US) ko SpaceX ki AI unit ne announce kiya: Cursor ab Grok Build hai
+- August mein SpaceX ne Cursor ko khareeda tha, ye uska agla step hai
+- 7 Dec se Slack, GitHub jaise apps mein @Cursor ki jagah @Build
+
+Asli concept: agent harness
+1. Model = chef: khaana (code/text) bana sakta hai
+2. Harness = head chef: plan banata, tools chalata (files, commands, tests), kaam check karta
+3. Test fail? Harness model ko wapas bhejta hai
+4. Multiple agents = kai cooks parallel, head chef coordinate karta hai
+5. SpaceX ka terminal tool bhi ab andar se Cursor ka harness use karta hai
+6. "3x zyada responsive" = company ka claim
+7. Bahar ke models abhi bhi available: chef badlo, kitchen wahi
+
+Sources: SpaceX AI unit ka blog (30 Nov 2026) via Engadget, i10x.ai
+
+Tum kaunsa AI coding tool use karte ho? Comment karo 👇
+Follow @scaleit__up
+
+#ai #coding #technews #trending #viral
