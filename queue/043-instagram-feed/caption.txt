@@ -1,0 +1,17 @@
+Ek reel thodi der zyada dekhi... aur poori feed badal gayi? 👀📱 Instagram tumhe kaise padhta hai
+
+1. Har scroll pe arabon reels, sabko check karna impossible
+2. Tum aur har reel numbers ki list ban jaate ho (embedding)
+3. Tumhare numbers ke sabse paas wali reels chuni jaati hain: arabon se kuch hazaar
+4. Halka model top 100 chunta hai, bada model guess karta hai: dekhoge? like? share? not interested?
+5. Har guess × weight = score. Phir filter: ek creator ki lagataar reels nahi, kharab content bahar
+6. Tumne jo zyada der dekha, wahi signal. Models har ghante update hote hain
+7. Adam Mosseri ke mutabik top 3 signals: watch time, likes, sends
+
+Note: steps Meta ke Explore recommendation system ke engineering blog pe based hain. Weights, scores aur clusters example hain.
+Sources: Meta Engineering "Scaling the Instagram Explore recommendations system" (2023), Adam Mosseri via Social Media Today (2025)
+
+Ye reel us dost ko bhejo jo raat bhar scroll karta hai 👇
+Follow @scaleit__up
+
+#instagram #algorithm #systemdesign #trending #viral
