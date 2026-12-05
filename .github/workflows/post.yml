@@ -2,21 +2,20 @@ name: Post next reel
 
 on:
   schedule:
-    # 11:23 IST every day (05:53 UTC) + backups at 12:47, 14:11, 15:37, 16:59 and 18:23 IST,
-    # because GitHub sometimes drops or delays scheduled runs by hours.
-    # The guard step below makes sure only ONE reel goes out per IST day, and never after 9 PM IST.
-    - cron: "53 5 * * *"
-    - cron: "17 7 * * *"
-    - cron: "41 8 * * *"
-    - cron: "7 10 * * *"
-    - cron: "29 11 * * *"
-    - cron: "53 12 * * *"
+    # Try every hour from 11:23 to 20:23 IST (05:53-14:53 UTC). GitHub often delays scheduled runs by hours,
+    # so the guard below posts only ONE reel per IST day and only between 10:00 and 21:00 IST.
+    # A run delayed past midnight is skipped instead of posting at 1-2 AM.
+    - cron: "53 5-14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Test run: process the video but don't publish"
         type: boolean
         default: true
+      from_cron:
+        description: "Called by the external cron (cron-job.org): apply the one-per-day guard"
+        type: boolean
+        default: false
 
 concurrency: post-reel
 
@@ -34,8 +33,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - id: guard
-        name: One reel per day (scheduled runs only)
-        if: github.event_name == 'schedule'
+        name: One reel per day (scheduled + external cron runs)
+        if: github.event_name == 'schedule' || inputs.from_cron
         run: |
           python3 - <<'PY'
           import json, os, datetime as dt
@@ -52,6 +51,8 @@ jobs:
               skip = f"already posted today: {today[-1]}"
           elif now.hour >= 21:
               skip = f"too late in the day ({now:%H:%M} IST), will post tomorrow"
+          elif now.hour < 10:
+              skip = f"too early ({now:%H:%M} IST), waiting for the 10:00-21:00 IST window"
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               f.write(f"skip={'1' if skip else ''}\n")
           print(skip or f"ok to post ({now:%H:%M} IST)")
