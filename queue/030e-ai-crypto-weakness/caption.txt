@@ -1,0 +1,23 @@
+OpenAI aur Anthropic ne ek saath bola: internet ki kuch cryptography ke math mein weakness mili 🔐⚠️
+
+Kya hua:
+- 5 Dec 2026: dono companies ka joint statement. Unreleased models test karte waqt researchers ne alag-alag weaknesses dhoondi
+- Weakness math mein hai aur hamesha se thi (software bug nahi)
+- 2 Dec: NSA ne national security systems ko post-quantum cryptography pe turant shift karne ko kaha
+- Dono ne apni migration "several years" se aage laakar 2027 ki pehli chhamahi kar di
+- Binance, River ne cold storage coins naye addresses pe move kiye
+
+Samjho (letterbox analogy):
+1. Public key = letterbox, koi bhi letter daal sakta hai
+2. Private key = chaabi, sirf postman ke paas
+3. Safe kyunki math aage aasaan, ulta bahut mushkil (rang milana vs alag karna)
+4. Post-quantum = naya taala, alag math. Companies ke mutabik NIST ke post-quantum standards pe asar nahi
+5. "Harvest now, decrypt later": aaj data chura ke rakho, kal kholo
+
+Darna chahiye? Companies aur US agencies ke mutabik abhi public ke liye immediate threat nahi. Algorithms ke naam nahi bataye gaye, details restricted hain.
+Sources: OpenAI/Anthropic joint statement (5 Dec 2026), The Block (5 Dec 2026)
+
+HTTPS ka taala 2 second mein kaise lagta hai? Comment karo TAALA 👇
+Follow @scaleit__up
+
+#cybersecurity #ai #technews #trending #viral
