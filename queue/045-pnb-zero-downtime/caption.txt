@@ -1,0 +1,19 @@
+Bank 2 din se zyada band, par Instagram update ke liye kabhi band nahi hota. Kyun? 🏦⏳
+
+Kya hua:
+- PNB ne scheduled maintenance bataya: UPI, mobile app aur net banking 11 Dec raat 11 baje se 14 Dec 2026 raat 2 baje tak band
+- Customers ko pehle se cash nikaalne ya urgent payment ke liye dusre bank ka account use karne ko kaha
+
+Samjho (general system design, bank ne internal details nahi batayi):
+1. Big bang release: sab band karo, naya daalo, check karo, kholo. Galti hui to sab ek saath down
+2. Rolling deployment: servers ek ek karke update, baaki kaam karte rehte hain
+3. Blue-green: do same environments, traffic ek switch se naye pe. Gadbad hui to turant wapas
+4. Expand and contract: naya column jodo, dono mein likho, data copy karo, phir purana hatao. Har step pe system chaalu
+5. Purane core banking systems mein kabhi kabhi planned downtime hi safe raasta maana jaata hai
+
+Source: PNB customer alert (Dec 2026)
+
+Tumhara bank kabhi band mila hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #banking #technews #trending #viral

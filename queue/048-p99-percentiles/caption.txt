@@ -1,0 +1,16 @@
+Average 175 ms... par ek bhi user ko 175 ms nahi lage 🤯 Average jhooth bolta hai
+
+DDIA series #2 (Designing Data-Intensive Applications):
+1. 9 requests 20-40 ms, 1 request 1.5 sec → average 175 ms. Ye number kisi asli user ka nahi
+2. Isliye percentiles: requests ko fast se slow line mein lagao
+3. p50 (median) = beech wali request = typical user
+4. p99 = 100 mein se sabse slow 1. Roz 1 crore requests = 1 lakh slow requests
+5. Slow aksar sabse valuable customers (sabse zyada data wale). Book ke mutabik Amazon internal services ko p99.9 pe naapta hai
+6. Tail latency amplification: 1 page = 20 parallel calls, har call 99% fast → sirf ~82% page loads fast
+
+Source: Designing Data-Intensive Applications, 2nd ed. (Kleppmann & Riccomini). Example numbers illustrative.
+
+Tumhari app ka p99 kitna hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #backend #trending #viral

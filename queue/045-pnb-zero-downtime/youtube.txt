@@ -1,0 +1,2 @@
+Bank 2 din band, par Instagram kabhi nahi. Zero-downtime deploy kaise hota hai? #shorts
+PNB ke scheduled maintenance (11-14 Dec 2026) se samjho big bang release, rolling deployment, blue-green deployment aur expand and contract migration.

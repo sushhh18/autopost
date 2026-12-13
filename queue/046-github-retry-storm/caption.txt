@@ -1,0 +1,20 @@
+GitHub December mein baar baar down. Ek baar wajah thi... retries 🔁🔥
+
+Kya hua:
+- December 2026 ke pehle 10 din mein GitHub ke 10+ incidents (status page)
+- GitHub apne databases Azure pe shift kar raha hai: 5 Dec ke baad 51 mein se 46 main MySQL databases Azure pe, aakhri (Git storage wala) January mein
+- 2 Dec: Actions atke, webhooks late. Internal database service se connections fail hue aur automatic retries ne load aur badha diya. GitHub ne kam capacity aur aggressive retry policies ka naam liya
+
+Samjho:
+1. Retry achchi cheez hai, par hazaaron servers ek saath turant retry karein to retry storm
+2. Exponential backoff: 1s, 2s, 4s ruko
+3. Jitter: wait mein random time jodo taaki sab ek saath wapas na aayein
+4. Circuit breaker: lagataar fail ho raha hai to kuch der request bhejna band
+5. GitHub ki priority: pehle availability, phir capacity, phir features
+
+Backoff, jitter, circuit breaker general system design concepts hain. Sources: GitHub status page aur availability reports (Nov-Dec 2026)
+
+Tumne kabhi retry storm dekha hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #github #technews #trending #viral

@@ -1,0 +1,17 @@
+Netflix apne hi servers jaan-boojh ke band karta hai 🐒 Kyun?
+
+DDIA series #4 (Designing Data-Intensive Applications):
+1. Fault = ek hissa kharab (ek disk, ek process). Failure = poora system user ko service nahi de pa raha
+2. Replica ho to disk marne pe bhi user ko pata nahi chalta. Akeli disk = single point of failure
+3. Fault tolerance = faults ko failure banne se rokna
+4. Hardware faults random hote hain, software faults sab servers pe ek saath (same code, same bug)
+5. 30 June 2012 leap second: Linux bug se bahut companies ke servers ek saath atke
+6. Bachao: canary deploy, memory/CPU limits, crash karke restart
+7. Chaos Monkey: production mein random servers band karo, taaki fault raat 3 baje nahi, office hours mein aaye
+
+Source: Designing Data-Intensive Applications, 2nd ed. (Kleppmann & Riccomini)
+
+Tumhare system ka single point of failure kya hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #devops #trending #viral

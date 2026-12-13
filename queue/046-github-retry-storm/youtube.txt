@@ -1,0 +1,2 @@
+GitHub baar baar down kyun? Retry storm samjho #shorts
+GitHub ke December 2026 incidents aur Azure migration se samjho retry storm, exponential backoff, jitter aur circuit breaker.

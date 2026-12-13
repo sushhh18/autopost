@@ -1,0 +1,2 @@
+Bank alert 2 baar aaya, paisa bhi 2 baar kata? Idempotency samjho #shorts
+HDFC Bank ke repeat alerts (12 Dec 2026) se samjho retry, at-least-once delivery aur idempotency key. Paisa do baar kyun nahi katta.

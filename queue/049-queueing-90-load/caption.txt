@@ -1,0 +1,16 @@
+Server sirf 90% busy... phir bhi response time 10 guna 🫖🔥
+
+DDIA series #3 (Designing Data-Intensive Applications), chai ki tapri se samjho:
+1. Service time = chai banane ka 1 minute (kabhi nahi badalta)
+2. Response time = line ka wait + 1 minute (customer ko yahi dikhta hai)
+3. Traffic random hai: 4 log ek saath aaye to 4th ko 4 minute
+4. Bheed zyada → chaiwale ka free time khatam → line kabhi khaali nahi. Ise queueing delay kehte hain
+5. Simple queueing model: response = service ÷ (1 − load). 50% → 2×, 90% → 10×, 99% → 100×
+6. Lesson: headroom rakho, overload mein backoff + load shedding
+
+Source: Designing Data-Intensive Applications, 2nd ed. (Kleppmann & Riccomini). Formula ek simplified queueing model hai.
+
+Tumne kabhi aisa slowdown dekha hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #backend #trending #viral

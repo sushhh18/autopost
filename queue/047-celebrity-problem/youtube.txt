@@ -1,0 +1,2 @@
+Ek post = 100 million writes! Celebrity problem samjho #shorts
+Home timeline pull vs push (fan-out on write) vs hybrid, DDIA book ke case study se. Celebrity problem aur Twitter ka hybrid approach.

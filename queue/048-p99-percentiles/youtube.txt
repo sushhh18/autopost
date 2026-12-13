@@ -1,0 +1,2 @@
+Average jhooth bolta hai! p50 vs p99 samjho (DDIA) #shorts
+Average response time kyun misleading hai, p50 median, p99 aur tail latency amplification. DDIA book series #2.

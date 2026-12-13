@@ -1,0 +1,20 @@
+Bank ka alert do baar aaya... to kya paisa bhi do baar kata? 📱💸
+
+Kya hua:
+- 12 Dec 2026: HDFC Bank ne X pe bataya ki technical error ki wajah se kuch customers ko November 2026 ke transaction alerts dobara aaye
+- Koi naya debit ya credit nahi hua. Sirf notification repeat hua, paisa nahi
+
+Samjho (general system design, bank ka internal setup public nahi hai):
+1. Retry: confirmation nahi aaya to sender message dobara bhejta hai
+2. At-least-once delivery: message pakka pahunchega, par kabhi kabhi do baar
+3. Idempotency key: har payment request ke saath ek unique ID
+4. Server register check karta hai: ID nayi hai to kaam karo, purani hai to purana jawab lautao
+5. Isliye retry 100 baar bhi ho, paisa ek hi baar katta hai
+
+Bonus: 1 Jan 2027 se HDFC ₹500 se chhote UPI payments ke SMS alerts band kar raha hai, email alerts jaari rahenge.
+Source: HDFC Bank post on X (12 Dec 2026). Screen pe balance aur amounts sirf example hain.
+
+Tumhe kabhi double alert aaya hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #upi #technews #trending #viral

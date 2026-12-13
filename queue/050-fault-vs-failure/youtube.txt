@@ -1,0 +1,2 @@
+Netflix apne servers khud kyun band karta hai? Fault vs Failure #shorts
+Fault vs failure, single point of failure, hardware vs software faults, leap second bug aur Chaos Monkey. DDIA book series #4.

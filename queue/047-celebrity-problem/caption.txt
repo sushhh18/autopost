@@ -1,0 +1,16 @@
+Ek post... 100 million writes 🤯 Ye hai celebrity problem
+
+Home timeline kaise banti hai? (DDIA book, chapter 2 ka case study)
+1. Pull: app kholte hi DB se 200 logon ke posts lao aur sort karo. Book ke rough numbers pe 40 crore lookups/sec
+2. Posts kam likhe jaate, bahut zyada padhe jaate
+3. Push (fan-out on write): post hote hi ID har follower ke ready-made inbox mein. Kaam ~350 guna kam
+4. Twist: 10 crore followers wala celebrity = 1 post pe 10 crore inbox writes
+5. Hybrid: normal users push, celebrities ke posts read time pe merge. Twitter ne apne ek talk mein yahi approach bataya tha
+
+Lesson: average nahi, sabse bade case ke hisaab se design karo.
+Source: Designing Data-Intensive Applications, 2nd ed. (Kleppmann & Riccomini). Numbers book ke illustrative estimates hain.
+
+Tumhari app mein pull ya push? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #coding #trending #viral
