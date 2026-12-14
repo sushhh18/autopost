@@ -1,0 +1,18 @@
+Ek machine badhai... aur 80% data apni jagah se hil gaya 😳 Instagram ne iska jugaad kaise nikala? 👀
+
+DDIA series #8: Sharding (partitioning)
+1. Data ek machine me na samaye to use tukdon (shards) me baant-te hain. Har user ka data ek shard me
+2. Seedha tareeka: shard = user_id % N (N = machines)
+3. Trap: 4 se 5 machines kiye to 20 me se 16 users ka shard badal gaya = 80% data move!
+4. Instagram (2011): shuru me hi hazaaron logical shards, kuch hi physical machines pe
+5. Nayi machine aayi? Kuch logical shards utha ke rakh do, baaki data untouched. DDIA: fixed number of partitions
+6. Dusra trap: hot spot. Ek celebrity ki machine jal rahi, baaki aaraam
+7. Ilaaj: hot key ke saath random number jodo, load bant jaata hai (read thoda mehenga)
+
+80% wala number calculate kiya hua hai (k%4 vs k%5). Machines, users aur load bars illustrative.
+Sources: Designing Data-Intensive Applications (Kleppmann), Partitioning chapter · Instagram Engineering "Sharding & IDs at Instagram" (2011)
+
+Tumhari app me shard key kya hoti? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #backend #trending #viral

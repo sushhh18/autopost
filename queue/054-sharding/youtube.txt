@@ -1,0 +1,2 @@
+1 machine badhai, 80% data hil gaya! Sharding samjho #shorts
+Hash mod N ka trap, Instagram ke logical shards, fixed number of partitions aur hot spots. DDIA series #8.
