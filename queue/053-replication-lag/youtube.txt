@@ -1,0 +1,2 @@
+Comment gayab ho gaya? Ye bug nahi, replication lag hai! #shorts
+Leader-follower replication, replication lag, read-your-own-writes aur monotonic reads. DDIA series #7.

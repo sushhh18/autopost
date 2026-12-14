@@ -1,0 +1,18 @@
+Comment kiya, refresh kiya... aur comment gayab?! 😳 Ye bug nahi hai 👀
+
+DDIA series #7: Replication lag
+1. Bade apps database ki kai copies rakhte hain: ek leader (writes), kai followers (reads)
+2. Kyun? Reads, writes se kahin zyada hote hain. Reads ko copies me baant do
+3. Leader se followers tak naya data pahunchne me time lagta hai: aksar milliseconds, load me kai second ya minutes bhi
+4. Tumhara comment leader pe gaya, refresh ka read ek follower pe, jahan comment abhi pahuncha hi nahi
+5. Ajeeb side effect: ek refresh me naya data, agle me purana. Time peeche?!
+6. Ilaaj 1: read your own writes. Jo tumne khud badla, wo kuch der leader se padho
+7. Ilaaj 2: monotonic reads. Har user hamesha ek hi follower se padhe
+
+Note: general system design concept, kisi specific app ka confirmed setup nahi.
+Source: Designing Data-Intensive Applications (Martin Kleppmann), Replication chapter.
+
+Tumne kabhi ye dekha hai? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #backend #trending #viral
