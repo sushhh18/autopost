@@ -31,14 +31,25 @@ def die(msg):
     sys.exit(1)
 
 
-def call(method, path, **params):
+def call(method, path, _soft=False, _tries=1, **params):
     params["access_token"] = TOKEN
-    r = requests.request(method, f"{API}/{path}", data=params if method == "POST" else None,
-                         params=params if method == "GET" else None, timeout=60)
-    body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {"raw": r.text}
-    if r.status_code >= 400 or "error" in body:
-        die(f"{method} {path} failed ({r.status_code}): {json.dumps(body.get('error', body))}")
-    return body
+    for attempt in range(_tries):
+        r = requests.request(method, f"{API}/{path}", data=params if method == "POST" else None,
+                             params=params if method == "GET" else None, timeout=60)
+        body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {"raw": r.text}
+        if r.status_code < 400 and "error" not in body:
+            return body
+        err = body.get("error", body)
+        msg = f"{method} {path} failed ({r.status_code}): {json.dumps(err)}"
+        # code 1/2 or HTTP 5xx = Meta side, often temporary -> retry
+        transient = r.status_code >= 500 or (isinstance(err, dict) and err.get("code") in (1, 2))
+        if transient and attempt + 1 < _tries:
+            print(f"  {msg} -> retry {attempt + 2}/{_tries} in 20s", flush=True); time.sleep(20); continue
+        break
+    if _soft:
+        print(f"::warning::{msg} (sirf check tha, aage badh rahe hain)")
+        return {}
+    die(msg)
 
 
 def next_item():
@@ -72,8 +83,9 @@ def main():
     print(f"Next reel: {item.name}\nURL: {url}")
     wait_public(url)
 
-    limit = call("GET", f"{IG_ID}/content_publishing_limit", fields="quota_usage,config")
-    print("Publishing quota:", json.dumps(limit.get("data", limit)))
+    # sirf jaankari ke liye: fail ho to post mat roko
+    limit = call("GET", f"{IG_ID}/content_publishing_limit", _soft=True, _tries=2, fields="quota_usage,config")
+    if limit: print("Publishing quota:", json.dumps(limit.get("data", limit)))
 
     params = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true")
     if (item / "cover.jpg").exists():
@@ -81,19 +93,19 @@ def main():
         wait_public(params["cover_url"])
         print("Cover:", params["cover_url"])
     try:
-        container = call("POST", f"{IG_ID}/media", **params)["id"]
+        container = call("POST", f"{IG_ID}/media", _tries=3, **params)["id"]
     except SystemExit:
         if "cover_url" not in params:
             raise
         print("::warning::Instagram rejected cover_url, retrying without custom cover (first frame will be used)")
         params.pop("cover_url")
-        container = call("POST", f"{IG_ID}/media", **params)["id"]
+        container = call("POST", f"{IG_ID}/media", _tries=3, **params)["id"]
     print("Container:", container)
 
     # Instagram downloads + processes the video; poll until FINISHED
     for i in range(20):  # up to ~10 minutes
         time.sleep(30)
-        status = call("GET", container, fields="status_code,status").get("status_code")
+        status = call("GET", container, _tries=3, fields="status_code,status").get("status_code")
         print(f"  status[{i}]: {status}")
         if status == "FINISHED":
             break
