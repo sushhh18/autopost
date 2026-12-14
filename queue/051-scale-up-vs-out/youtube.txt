@@ -1,0 +1,2 @@
+Ek laptop ne 128 cores ko hara diya! Scale up vs scale out (DDIA) #shorts
+Vertical vs horizontal scaling, shared nothing, sharding aur COST paper ka laptop vs Spark cluster. DDIA book series #5.
