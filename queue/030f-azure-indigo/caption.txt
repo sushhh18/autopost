@@ -1,0 +1,20 @@
+Raat 11 baje ek server agent crash hua... aur subah IndiGo ki 160+ flights cancel ✈️❌
+
+Kya hua (13-14 Dec 2026):
+- 11 PM IST se Microsoft Azure ka storage kai regions mein down. Microsoft ke status page ke mutabik RDAgent (host agent) baar baar band ho raha tha, memory corruption ke signs dikhe
+- Cyber attack ka koi sabut nahi mila. Root cause abhi confirm nahi (haal ka software/config change pe shak)
+- Kam se kam 12 services affected: VMs, SQL Database, Cosmos DB, Key Vault...
+- IndiGo ki 160+ flights cancel (count badal raha hai). Full refund ya same route pe free rebooking
+
+Samjho (general system design, IndiGo ka internal setup public nahi):
+1. Storage = cloud ki neev, jaise society ka main water tank
+2. Neeche ek kadi tooti to upar sab ruk gaya = blast radius
+3. Microsoft ne deployments roke, naye failures dheeme hue
+4. Lesson: staged rollout (pehle chhota group) + data ki copy dusre region mein (failover mein thoda taaza data kho sakta hai)
+
+Sources: Microsoft Azure status page, The Tech Portal, Neowin (14 Dec 2026)
+
+Tumhare project mein single point of failure kahan hai? Comment karo 👇
+Follow @scaleit__up
+
+#azure #indigo #technews #trending #viral
