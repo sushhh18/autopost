@@ -1,0 +1,18 @@
+Ek line ka code... database ka load 90% kam ⚡ Par isme ek khatra chhupa hai 👀
+
+DDIA series #6: Caching
+1. 2005: Facebook ke pages slow ho rahe the. Zuckerberg ne memcached (free tool) servers pe laga diya
+2. Zyada tar log wahi data baar baar maangte hain, to har baar database kyun?
+3. Cache = memory ki diary: pehle diary, mila to turant jawab, nahi to DB se lao aur likh lo
+4. Hit rate 90% → DB tak sirf 10% requests → load 10× kam
+5. Aaj Facebook ka cache har second arabon requests sambhalta hai
+6. Khatra: stale data (DB me price badla, cache me purana). Ilaaj: update pe cache entry delete, ya TTL expiry
+7. Twist: sab ek saath expire hua to DB pe hamla. Isliye expiry me random jitter
+DDIA link: celebrity reel ka timeline inbox bhi ek cache tha
+
+Sources: Facebook Engineering "Scaling Memcache at Facebook" (2013), NSDI 2013 paper, DDIA 2nd ed. Numbers on screen illustrative.
+
+Tum apni app me kya cache karoge? Comment karo 👇
+Follow @scaleit__up
+
+#systemdesign #softwareengineering #backend #trending #viral
