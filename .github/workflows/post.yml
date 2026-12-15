@@ -44,8 +44,10 @@ jobs:
               posted = json.load(open('posted.json'))
           except Exception:
               posted = []
+          # only count REELS from queue/ (names start with a digit, e.g. 053-...); shorts (s005-...) and carousels have their own schedule
           today = [p['item'] for p in posted
-                   if dt.datetime.fromisoformat(p['posted_at']).astimezone(ist).date() == now.date()]
+                   if p['item'][:1].isdigit()
+                   and dt.datetime.fromisoformat(p['posted_at']).astimezone(ist).date() == now.date()]
           skip = ''
           if today:
               skip = f"already posted today: {today[-1]}"
