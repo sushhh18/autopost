@@ -1,6 +1,6 @@
 Payment karte hi network gaya... dobara Pay dabaya... aur paisa do baar kat gaya? 😳 Bade apps ise kaise rokte hain 👀
 
-DDIA series #9: Idempotency
+DDIA series, part 9: Idempotency
 1. Request server tak pahunchi, paisa kat gaya, par jawab aate waqt network toot gaya. Phone ko laga: fail
 2. Phone ne retry kiya. Server ke liye ye nayi request, to dobara debit = duplicate request
 3. DDIA: network pe kabhi pakka pata nahi chalta ki doosri taraf kya hua. Timeout ≠ fail. Timeout = pata nahi

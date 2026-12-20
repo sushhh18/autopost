@@ -1,6 +1,6 @@
 Netflix apne hi servers jaan-boojh ke band karta hai 🐒 Kyun?
 
-DDIA series #4 (Designing Data-Intensive Applications):
+DDIA series, part 4 (Designing Data-Intensive Applications):
 1. Fault = ek hissa kharab (ek disk, ek process). Failure = poora system user ko service nahi de pa raha
 2. Replica ho to disk marne pe bhi user ko pata nahi chalta. Akeli disk = single point of failure
 3. Fault tolerance = faults ko failure banne se rokna

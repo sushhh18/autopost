@@ -1,6 +1,6 @@
 Server sirf 90% busy... phir bhi response time 10 guna 🫖🔥
 
-DDIA series #3 (Designing Data-Intensive Applications), chai ki tapri se samjho:
+DDIA series, part 3 (Designing Data-Intensive Applications), chai ki tapri se samjho:
 1. Service time = chai banane ka 1 minute (kabhi nahi badalta)
 2. Response time = line ka wait + 1 minute (customer ko yahi dikhta hai)
 3. Traffic random hai: 4 log ek saath aaye to 4th ko 4 minute

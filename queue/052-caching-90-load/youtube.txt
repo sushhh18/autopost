@@ -1,2 +1,2 @@
 1 line ka code = database load 90% kam! Caching samjho #shorts
-Facebook ka 2005 memcached jugaad, cache hit rate ka math, stale data, cache invalidation aur expiry jitter. DDIA series #6.
+Facebook ka 2005 memcached jugaad, cache hit rate ka math, stale data, cache invalidation aur expiry jitter. DDIA series, part 6.

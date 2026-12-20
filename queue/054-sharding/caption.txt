@@ -1,6 +1,6 @@
 Ek machine badhai... aur 80% data apni jagah se hil gaya 😳 Instagram ne iska jugaad kaise nikala? 👀
 
-DDIA series #8: Sharding (partitioning)
+DDIA series, part 8: Sharding (partitioning)
 1. Data ek machine me na samaye to use tukdon (shards) me baant-te hain. Har user ka data ek shard me
 2. Seedha tareeka: shard = user_id % N (N = machines)
 3. Trap: 4 se 5 machines kiye to 20 me se 16 users ka shard badal gaya = 80% data move!

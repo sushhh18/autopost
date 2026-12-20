@@ -1,2 +1,2 @@
 Paisa do baar kat gaya? Idempotency samjho! #shorts
-Retry, timeout, duplicate request aur idempotency key: payment apps double debit kaise rokte hain. DDIA series #9.
+Retry, timeout, duplicate request aur idempotency key: payment apps double debit kaise rokte hain. DDIA series, part 9.

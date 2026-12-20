@@ -1,6 +1,6 @@
 Comment kiya, refresh kiya... aur comment gayab?! 😳 Ye bug nahi hai 👀
 
-DDIA series #7: Replication lag
+DDIA series, part 7: Replication lag
 1. Bade apps database ki kai copies rakhte hain: ek leader (writes), kai followers (reads)
 2. Kyun? Reads, writes se kahin zyada hote hain. Reads ko copies me baant do
 3. Leader se followers tak naya data pahunchne me time lagta hai: aksar milliseconds, load me kai second ya minutes bhi

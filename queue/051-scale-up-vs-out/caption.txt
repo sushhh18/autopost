@@ -1,6 +1,6 @@
 Ek laptop ke ek thread ne 128 cores wale Spark cluster ko hara diya 💻 vs 🖥️🖥️🖥️
 
-DDIA series #5 (Designing Data-Intensive Applications):
+DDIA series, part 5 (Designing Data-Intensive Applications):
 1. "System scalable hai?" galat sawaal hai. Sahi sawaal: load ek khaas tareeke se badhe to options kya hain?
 2. Pehle load parameters likho: requests/sec, read:write ratio, data/din, peak vs average
 3. Scale up (vertical): badi machine. Simple, par cost linear se zyada badhti hai, limit hai, aur ek hi jagah

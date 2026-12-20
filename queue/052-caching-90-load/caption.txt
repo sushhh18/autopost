@@ -1,6 +1,6 @@
 Ek line ka code... database ka load 90% kam ⚡ Par isme ek khatra chhupa hai 👀
 
-DDIA series #6: Caching
+DDIA series, part 6: Caching
 1. 2005: Facebook ke pages slow ho rahe the. Zuckerberg ne memcached (free tool) servers pe laga diya
 2. Zyada tar log wahi data baar baar maangte hain, to har baar database kyun?
 3. Cache = memory ki diary: pehle diary, mila to turant jawab, nahi to DB se lao aur likh lo

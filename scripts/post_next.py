@@ -76,7 +76,7 @@ def main():
     if len(caption) > 2200:
         die("Caption longer than Instagram's 2200 char limit")
     import re as _re
-    tags = _re.findall(r"#\w+", caption)
+    tags = _re.findall(r"(?<![\w&])#(?=\w*[A-Za-z])\w+", caption)  # "#2" jaisa number hashtag nahi hai
     if len(tags) > 5:
         die(f"{len(tags)} hashtags found. Instagram now allows max 5 per post (Dec 2025). Trim caption.txt")
     url = f"{BASE}/{QDIR}/{item.name}/reel.mp4"
