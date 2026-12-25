@@ -1,0 +1,2 @@
+1 baar Pay dabaya, 2 baar paisa kata? Asli wajah #shorts
+Payment ke beech network toot jaye to paisa do baar kaise kat sakta hai, aur unique ID (idempotency key) ise kaise rokti hai. Simple Hinglish me. General system design concept; UI, amounts aur IDs example hain. Sources: Designing Data-Intensive Applications (Martin Kleppmann), Stripe API docs "Idempotent requests".

@@ -1,0 +1,20 @@
+1 baar Pay dabaya, 2 baar paisa kat gaya? 😳 Galti tumhari nahi thi.
+
+Asli me hota ye hai:
+1. Request server tak pahunchi, ₹500 kat bhi gaye
+2. Par jawab wapas aate waqt network toot gaya
+3. Phone ko laga "fail", to usne retry kiya
+4. Server ko wo nayi request lagi... aur phir se ₹500 kaat liye
+
+Ilaaj: Idempotency. Har payment pe phone ek unique ID banata hai, aur retry me bhi wahi ID jaati hai. Server pehle check karta hai: ye ID pehle dekhi hai? Haan, to paisa dobara nahi katega, bas purana jawab wapas.
+
+Yaad rakho: timeout ka matlab "fail" nahi hota. Matlab hota hai "pata nahi". Isliye dobara Pay dabane se pehle apna bank balance ya history check kar lo.
+
+Note: ye general system design concept hai. App UI, amounts aur IDs sirf example hain, kisi bank ya app ka asli setup nahi.
+Sources: Designing Data-Intensive Applications (Martin Kleppmann), Stripe API docs "Idempotent requests"
+
+Tumhare saath kabhi double payment hua hai? Haan ya nahi, comment karo 👇
+Us dost ko bhejo jo network slow hote hi 5 baar button dabata hai 😄
+Follow @scaleit__up
+
+#systemdesign #upi #softwareengineering #techreels #trending
