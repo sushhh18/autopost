@@ -1,0 +1,21 @@
+₹4.5 lakh ke 1 SMS alert ne ₹92 crore ki chori pakad li 😳
+
+Kya hua (Pune Police ke mutabik, jaanch jaari hai):
+1. 14 se 17 December ke beech Bank of Maharashtra ke corporate accounts se 1,113 transfers me ₹92.54 crore nikle, 57 banks me
+2. Isme BCCI ke ₹3.92 crore bhi the. BCCI ne confirm kiya hai ki uska poora paisa wapas aa gaya
+3. Ek company ka SMS alert on tha. Usne ₹4.5 lakh ka anjaan debit dekha, bank ko bataya, aur poori chori saamne aayi
+
+System design ki seekh:
+✅ Maker-checker: ek insaan payment banaye, doosra approve kare
+✅ Us rule ko badalne pe bhi 2 logon ki manzoori ho, warna attacker rule hi badal dega
+✅ Kill switch: shak hote hi transfer rok do. 24 December ko Bank of India ne yahi kiya, jab kuch customers ke login leak hone ka shak hua
+
+Abhi check karo: tumhare bank ka SMS alert on hai? 👇 On ya off, comment karo
+Anjaan debit dikhe to turant bank ko batao aur 1930 pe call karo.
+Us dost ko bhejo jo bank ke SMS kabhi nahi padhta.
+
+Note: 25 December tak ki reports pe based. Machine, phone aur eentein sirf samjhane ke liye hain.
+Sources: The Statesman, Business Standard, The Week, PSU Connect, TechBag
+Follow @scaleit__up
+
+#cybersecurity #systemdesign #banking #technews #trending
