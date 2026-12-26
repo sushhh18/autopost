@@ -1,0 +1,8 @@
+200 unread emails, AI ko bas 1 line likhi | MCP in Hindi
+Gmail aur Calendar ko AI se kaise jodein, kaun si line likhni hai, aur kaun si 1 setting pehle karni hai.
+
+Line: "Aaj ke unread emails dekho. Jinka jawab mujhe aaj hi dena hai, unhe sabse upar rakho. Aur har meeting ke saath, usse juda email bhi batao."
+
+200 aur 5 example ke numbers hain. Source: claude.com docs
+
+#ai #mcp #shorts

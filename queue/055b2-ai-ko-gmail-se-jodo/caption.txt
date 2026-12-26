@@ -1,0 +1,21 @@
+AI ko 1 line likhi, aur 200 emails khud chhant gaye 📩
+
+Copy karo ye line 👇
+"Aaj ke unread emails dekho. Jinka jawab mujhe aaj hi dena hai, unhe sabse upar rakho. Aur har meeting ke saath, usse juda email bhi batao."
+
+Lagaana kaise hai:
+1. Claude kholo > Customize > Connectors
+2. Gmail > Connect > Google se sign in
+3. Yahi Calendar ke saath
+Free plan me bhi chalta hai. ChatGPT aur Gemini me bhi email jodne ka option milta hai.
+
+⚠️ Pehle ye karo: email bhejne aur delete karne ki permission "pehle mujhse poochho" pe rakho. Kisi ajnabi ke email me AI ke liye chhupa hua order ho sakta hai. Office ka email ho, to pehle company se poochho.
+
+MCP = Model Context Protocol, yaani AI ko apps se jodne ka 1 common tareeka.
+
+(200 aur 5 example ke numbers hain. Phone screen demo hai. Source: claude.com docs)
+
+AI ko apne emails padhne doge? Haan ya nahi, comment karo 👇
+Save kar lo, kal subah kaam aayega.
+
+#ai #aitools #mcp #productivity #trending
