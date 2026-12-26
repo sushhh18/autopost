@@ -12,6 +12,8 @@ System design me ise TOMBSTONE kehte hain, yaani kabr ka patthar: cheez ki jagah
 
 Comment mat karo... bas ye reel use bhej do 😏
 
+📄 Iski PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+
 Note: andar ki process samjhane ke liye simple ki gayi hai (general system design concept). Chat aur naam banaye hue hain.
 Sources: WhatsApp Help Center (How to delete messages), WhatsApp Privacy Policy, Apache Cassandra docs (Tombstones)
 Follow @scaleit__up

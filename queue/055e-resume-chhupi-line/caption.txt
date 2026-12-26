@@ -16,6 +16,8 @@ Bachaav: page ki photo aur uska text milao, aur AI sirf salaah de, faisla insaan
 Naukri ka pehla faisla kaun kare: AI ya insaan? Comment karo 👇
 Ye reel use bhejo jo aaj resume bana raha hai
 
+📄 Iski PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+
 Note: resume, naam aur score banaye hue hain. Study ne ye nahi naapa ki trick kaam karti hai ya nahi.
 Source: Zhang et al. 2026, "Measuring Real-World Prompt Injection Attacks in LLM-based Resume Screening" (arXiv 2605.28999)
 Follow @scaleit__up

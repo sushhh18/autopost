@@ -10,6 +10,8 @@ Ilaaj: Idempotency. Har payment pe phone ek unique ID banata hai, aur retry me b
 
 Yaad rakho: timeout ka matlab "fail" nahi hota. Matlab hota hai "pata nahi". Isliye dobara Pay dabane se pehle apna bank balance ya history check kar lo.
 
+📄 Iski PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+
 Note: ye general system design concept hai. App UI, amounts aur IDs sirf example hain, kisi bank ya app ka asli setup nahi.
 Sources: Designing Data-Intensive Applications (Martin Kleppmann), Stripe API docs "Idempotent requests"
 

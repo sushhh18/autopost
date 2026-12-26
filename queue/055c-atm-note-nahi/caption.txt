@@ -14,6 +14,8 @@ ATM ke andar asal me ye hota hai:
 Tumhara paisa kitne din me wapas aaya tha? Comment karo 👇
 Ye us dost ko bhejo jiska paisa abhi bhi atka hai
 
+📄 Iski PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+
 Note: general system design concept. Machine, ID aur amounts samjhane ke liye hain, har bank/ATM me thoda farak ho sakta hai.
 Sources: Business Standard (RBI Digital Payments Customer Protection Directions 2026), ATMField
 Follow @scaleit__up
