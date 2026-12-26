@@ -1,0 +1,127 @@
+"""Comment helper for the page (official Instagram API only, own account only).
+1. New reel: posts the first comment (a question) once.
+2. Someone comments the reel's keyword: sends them ONE private reply (DM), then a short public reply.
+A comment that already has our reply is never touched again, so no state file is needed.
+Env: IG_ACCESS_TOKEN, IG_USER_ID, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
+import json, os, random, re, sys, time
+from datetime import datetime, timezone
+from pathlib import Path
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+API = os.environ.get("IG_API_BASE") or f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION') or 'v26.0'}"
+TOKEN, IG_ID = os.environ["IG_ACCESS_TOKEN"], os.environ["IG_USER_ID"]
+DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true")
+MAX_DM = 40                 # per run
+COMMENT_DAYS = 6.5          # Instagram allows a private reply for 7 days
+PAUSE = float(os.environ.get("PAUSE", "3"))
+
+
+class IGError(Exception):
+    pass
+
+
+def call(method, path, body=None, **params):
+    r = requests.request(method, f"{API}/{path}", params=params, json=body,
+                         headers={"Authorization": f"Bearer {TOKEN}"}, timeout=40)
+    try:
+        d = r.json()
+    except ValueError:
+        raise IGError(f"HTTP {r.status_code}")
+    if r.status_code >= 400 or "error" in d:
+        e = d.get("error", {})
+        raise IGError(f"code {e.get('code')}/{e.get('error_subcode')}: {e.get('message', '')[:160]}")
+    return d
+
+
+def age_days(ts):
+    ts = re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", ts.replace("Z", "+00:00"))
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).total_seconds() / 86400
+
+
+def comments(media):
+    out, after = [], None
+    for _ in range(20):
+        p = dict(fields="id,text,timestamp,username,replies.limit(50){id,username}", limit=50)
+        if after:
+            p["after"] = after
+        d = call("GET", f"{media}/comments", **p)
+        out += d.get("data", [])
+        after = d.get("paging", {}).get("cursors", {}).get("after") if d.get("paging", {}).get("next") else None
+        if not after:
+            break
+    return out
+
+
+def wants(text, words):
+    t = f" {re.sub(r'[^0-9a-z\u0900-\u097f]+', ' ', (text or '').lower())} "
+    return any(f" {w.lower()} " in t for w in words)
+
+
+def main():
+    rules = json.loads((ROOT / "comment_rules.json").read_text(encoding="utf-8"))
+    for name, r in rules.items():
+        if "dm" in r and len(r["dm"].encode()) > 1000:
+            sys.exit(f"{name}: DM text is over 1000 bytes")
+    me = call("GET", "me", fields="username")["username"].lower()
+    latest = {}
+    for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8")):
+        latest[p["item"]] = p
+    sent, failed, seen = 0, 0, 0
+    for name, r in rules.items():
+        p = latest.get(name)
+        if not p or not p.get("media_id") or age_days(p["posted_at"]) > 30:
+            continue
+        cs = comments(p["media_id"])
+        own = [c for c in cs if (c.get("username") or "").lower() == me]
+        others = [c for c in cs if (c.get("username") or "").lower() != me]
+        seen += len(others)
+        print(f"{name}: {len(others)} comments")
+        if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5:
+            print("  first comment:", "would post" if DRY else "posting")
+            if not DRY:
+                call("POST", f"{p['media_id']}/comments", message=r["first_comment"])
+        if "dm" not in r:
+            continue
+        done = {(c.get("username") or "").lower() for c in others
+                if any((q.get("username") or "").lower() == me for q in c.get("replies", {}).get("data", []))}
+        todo = []
+        for c in sorted(others, key=lambda c: c["timestamp"]):
+            u = (c.get("username") or c["id"]).lower()
+            if u in done or not wants(c.get("text"), r["words"]) or age_days(c["timestamp"]) > COMMENT_DAYS:
+                continue
+            done.add(u)
+            todo.append(c)
+        print(f"  keyword: {len(todo)} waiting")
+        if DRY:
+            continue
+        for c in todo:
+            if sent + failed >= MAX_DM:
+                break
+            try:
+                call("POST", f"{IG_ID}/messages", body={"recipient": {"comment_id": c["id"]}, "message": {"text": r["dm"]}})
+                ok = True
+            except IGError as ex:
+                ok = False
+                print("  DM not sent:", ex)
+                if re.match(r"code (4|17|32|613|190|10|200|3)/", str(ex)):   # rate limit, token or permission: stop, retry next run
+                    print("::warning::stopped, see the message above")
+                    sys.exit(1)
+            call("POST", f"{c['id']}/replies", message=random.choice(r["reply_ok"]) if ok else r["reply_fail"])
+            sent, failed = sent + ok, failed + (not ok)
+            time.sleep(PAUSE)
+    if DRY:
+        # does this token have the message permission too?
+        try:
+            call("GET", "me/conversations", platform="instagram", limit=1)
+            print("DM permission: OK")
+        except IGError as ex:
+            print("DM permission: NAHI ->", ex)
+    print(f"done: {seen} comments seen, {sent} DMs sent, {failed} not deliverable")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except IGError as ex:
+        sys.exit(f"::error::Instagram: {ex}")
