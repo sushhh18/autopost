@@ -1,7 +1,8 @@
 """Comment helper for the page (official Instagram API only, own account only).
 1. New reel: posts the first comment (a question) once.
 2. Someone comments the reel's keyword: sends them ONE private reply (DM), then a short public reply.
-3. Someone replies "PDF" to that DM: sends them the guide as a PDF attachment (Instagram allows this for 24 hours after their message).
+3. Someone replies anything to that DM ("Haan", "PDF", an emoji): sends them that reel's guide as a PDF attachment, once
+   (Instagram allows this for 24 hours after their message). Writing "PDF" again gets it again.
 A comment or chat that already has our answer is never touched again, so no state file is needed.
 Env: IG_ACCESS_TOKEN, IG_USER_ID, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
 import json, os, random, re, sys, time
@@ -67,14 +68,15 @@ def say(line):
             f.write(line + "\n\n")
 
 
-def pdf_replies(rules, me):
-    """Latest incoming message says "pdf" and we have not written after it -> send the guide."""
+def pdf_replies(rules, me, latest):
+    """They wrote after our DM and we have not answered yet -> send that reel's guide."""
     pdfs = [r for r in rules.values() if r.get("pdf")]
     if not pdfs:
         return 0
+    newest = max((n for n, r in rules.items() if r.get("pdf") and n in latest), key=lambda n: latest[n]["posted_at"], default=None)
     n, waiting = 0, 0
-    d = call("GET", "me/conversations", platform="instagram", limit=20,
-             fields="id,updated_time,messages.limit(8){id,created_time,from,message}")
+    d = call("GET", "me/conversations", platform="instagram", limit=50,
+             fields="id,updated_time,messages.limit(12){id,created_time,from,message}")
     for conv in d.get("data", []):
         if age_days(conv["updated_time"]) > 0.95:
             continue
@@ -85,10 +87,19 @@ def pdf_replies(rules, me):
         while ms and (ms[-1].get("from", {}).get("username") or "").lower() != me:
             tail.append(ms.pop())
         ask = next((m for m in tail if wants(m.get("message"), ["pdf", "पीडीएफ"])), None)
-        if not ask or age_days(ask["created_time"]) > 0.95:
+        # newest of our messages that is a reel DM, and what we wrote after it
+        idx, rule = next(((i, r) for i in range(len(ms) - 1, -1, -1) for r in pdfs
+                          if (ms[i].get("message") or "").startswith(r["dm"][:40])), (None, None))
+        if rule is None:
+            if not ask:
+                continue                                # a normal chat, not ours to answer
+            rule = rules[newest] if newest else pdfs[0]      # they wrote "PDF" on their own: newest reel's guide
+        elif not ask:
+            if any((m.get("from", {}).get("username") or "").lower() == me for m in ms[idx + 1:]):
+                continue                                # this guide was already sent
+            ask = tail[0]
+        if age_days(ask["created_time"]) > 0.95:
             continue
-        ours = " ".join(m.get("message") or "" for m in ms)
-        rule = next((r for r in pdfs if r["dm"][:40] in ours), pdfs[0])
         waiting += 1
         if DRY:
             continue
@@ -161,7 +172,7 @@ def main():
     say("Comment permission: OK")
     guides = 0
     try:
-        guides = pdf_replies(rules, me)
+        guides = pdf_replies(rules, me, latest)
         say("DM permission: OK")
     except IGError as ex:
         say(f"DM permission: NAHI -> {ex}")

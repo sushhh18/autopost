@@ -2,7 +2,9 @@
  "055b2-ai-ko-gmail-se-jodo": {
   "words": [
    "mcp",
-   "एमसीपी"
+   "एमसीपी",
+   "pdf",
+   "पीडीएफ"
   ],
   "dm": "Ye lo, AI + Gmail ki 5 ready lines 👇\n\n1. Subah: Aaj ke unread emails dekho. Jinka jawab mujhe aaj hi dena hai, unhe sabse upar rakho.\n2. Meeting: Meri agli meeting se jude saare emails padho aur 5 points me batao.\n3. Bill: Is mahine ke saare bills aur unki last date ki list banao.\n4. Follow up: Kiska reply 3 din se nahi aaya?\n5. Safai: Un newsletters ki list banao jo mahine bhar se unread pade hain.\n\n10 lines + setup + safety wali poori PDF guide free hai 📄\nBas \"PDF\" likh kar reply kar do, yahin bhej dunga.",
   "reply_ok": [
@@ -14,25 +16,259 @@
   "first_comment": "\"MCP\" likho, AI ki 5 ready lines DM kar dunga 📩 Aur sach batao, tumhare inbox me abhi kitne unread hain? 😅",
   "pdf": "pdf/ai-gmail-guide.pdf"
  },
+ "055b5-ai-shaadi": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "AI ko kaam dene ke 3 niyam 🤖\n\n1. Saaf goal: naapne layak nateeja likho\n2. Pakki limit: time ya step\n3. Beech me check: har 10 step pe 3 line ka report\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Sach batao, deadline hat jaye to tum kya karte ho? 😂 Aur AI ko kaam dene ki free checklist chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/ai-ko-kaam-dena.pdf"
+ },
+ "055b6-whatsapp-sim": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "WhatsApp aur 1 January, seedhi baat 📱\n\n1. Naya account: SIM usi phone me\n2. Purana account: achanak band nahi hoga\n3. WhatsApp Web chalta rahega\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare ghar me kaun hai jiska WhatsApp number wali SIM ab phone me hai hi nahi? 👀 1 January ke saare naye niyam chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/1-january-niyam.pdf"
+ },
+ "055b7-bank-sms": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Bank SMS ki tareekhein 📩\n\nHDFC: 1 January\nICICI: 7 January\nAxis: 15 January\n(₹500 tak ke payment)\n\nThagi ho to 5 din ke andar bank + 1930\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhara bank kaunsa hai? 👇 Naam likho. Poori list + muavza kaise milega chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/bank-sms-aur-muavza.pdf"
+ },
+ "055b8-31-december-bug": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Date ke 3 mashoor bugs 📅\n\n1. Zune: 366va din, player band\n2. Azure 2012: 29 February\n3. Agla: 19 January 2038\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "31 ki raat ko deploy karne wale, haazri lagao ✋😂 Date aur time ke 6 mashoor bugs + test list chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/date-time-bugs.pdf"
+ },
+ "055b9-shaadi-card": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Shaadi ka card aaya? Pehle ye dekho 💌\n\n.jpg ya .pdf: theek\n.apk: KABHI mat kholna\n\nInstall ho gaya? Internet band, doosre phone se bank, phir 1930\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare family group me aisa card aaya hai kabhi? 👀 Ghar walon ke liye poori sheet chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/shaadi-card-thagi.pdf"
+ },
  "055c-atm-note-nahi": {
-  "first_comment": "Tumhara paisa sabse zyada kitne din baad wapas aaya tha? 5 din se upar walo, haazri lagao ✋"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "ATM ne paisa kata, note nahi diya? 🏧\n\nATM: 5 din me wapas\nUPI transfer: 1 din me\nUske baad roz ₹100, apne aap\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhara paisa sabse zyada kitne din baad wapas aaya tha? 5 din se upar walo, haazri lagao ✋ Complaint ka ready format chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/atm-upi-paisa-atka.pdf"
  },
  "055d-delete-for-everyone": {
-  "first_comment": "Sach batao, Delete for Everyone sabse zyada kiske liye use kiya hai? 😏 Ex, boss ya family group?"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Delete for Everyone ka sach 🪦\n\n1. Uska net band? Message abhi bhi wahan hai\n2. Notification wo padh chuka ho sakta hai\n3. 2 din ke baad chalta hi nahi\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Sach batao, Delete for Everyone sabse zyada kiske liye use kiya hai? 😏 Ex, boss ya family group? Poora sach chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/delete-ka-sach.pdf"
  },
  "055e-resume-chhupi-line": {
-  "first_comment": "Kitni jagah apply kiya aur kitno ka reply aaya? Number likho 👇 HR walo, tum resume khud padhte ho ya AI? 👀"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Resume ka 1 minute test 📄\n\nApna PDF kholo, sab select karke copy karo, Notes me paste karo. Text ulta pulta aaya? AI ko bhi waisa hi dikhta hai.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Kitni jagah apply kiya aur kitno ka reply aaya? Number likho 👇 Resume ki 10 minute wali checklist chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/resume-jo-ai-padhe.pdf"
  },
  "055f-chatbot-812-dollar": {
-  "first_comment": "Kis app ka chatbot sabse zyada dimaag khaata hai? 😂 Naam likho 👇"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "RAG, 1 line me 📖\n\nAI ko yaad se nahi, kitaab kholkar jawab dilwao: sahi page dhoondho, page + sawaal do, aur na mile to \"mujhe nahi pata\" bolne do.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Kis app ka chatbot sabse zyada dimaag khaata hai? 😂 Naam likho 👇 RAG 5 step me chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/rag-seedhi-bhasha.pdf"
  },
  "056-double-payment": {
-  "first_comment": "Double payment hua tha to kitne din me wapas aaya? Ya abhi tak wait kar rahe ho? 😅"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Double payment ka ilaaj 💳\n\nHar payment ki 1 unique key. Retry me wahi key. Server ne key pehle dekhi hai to dobara paisa nahi kaatega.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Double payment hua tha to kitne din me wapas aaya? Ya abhi tak wait kar rahe ho? 😅 Code ke saath cheat sheet chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/idempotency-cheat-sheet.pdf"
  },
  "057-ek-seat-do-log": {
-  "first_comment": "Tatkal me tumhara record kya hai? Confirm mila tha ya WL? Number batao 😭"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "1 seat, 2 log ka ilaaj 🎫\n\nUPDATE train SET seats = seats - 1 WHERE id = 7 AND seats > 0;\n\n1 row badli: ticket pakka. 0 row: seat khatam.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tatkal me tumhara record kya hai? Confirm mila tha ya WL? Number batao 😭 3 ilaaj code ke saath chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/lost-update-cheat-sheet.pdf"
  },
  "058-hospital-do-doctor": {
-  "first_comment": "Backend walo, production me sabse ajeeb bug kaunsa mila tha? Kahani sunao 👇"
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Write skew, 1 line me 🏥\n\nDono ne same cheez padhi, par alag row likhi. Isliye takraav dikha nahi. Ilaaj: FOR UPDATE ya SERIALIZABLE.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Backend walo, production me sabse ajeeb bug kaunsa mila tha? Kahani sunao 👇 Isolation level ki cheat sheet chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/write-skew-cheat-sheet.pdf"
+ },
+ "059-ek-fawda": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Apni app ka fawda dhoondho 🪏\n\nHar cheez pe poocho: \"ye abhi mar jaye to?\" Jawab \"sab band\" hai, to wahi tumhara single point of failure hai.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare office me wo ek cheez kaun si hai jo tooti to sab band? 😅 Dhoondhne ki checklist chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/single-point-of-failure.pdf"
+ },
+ "060-ek-gaana-laptop-band": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "3 bugs jo jhooth lagte hain 🎵\n\n1. Ek gaana, do laptop band\n2. Email sirf 800 km tak\n3. Wi-Fi sirf baarish me\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare laptop ne sabse ajeeb harkat kya ki hai? 😂 Kahani likho 👇 6 ajeeb par sachche bugs chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/ajeeb-sachche-bugs.pdf"
+ },
+ "061-baarish-wala-wifi": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Wi-Fi slow? 2 minute ka test 📶\n\nRouter ke paas speed test karo, phir apne kamre me. Paas tez aur door slow? Dikkat raaste me hai: fridge, sheesha ya deewar.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare ghar me Wi-Fi sabse kamzor kahan hai? Bathroom ya bedroom? 😂 Ghar ka Wi-Fi tez karne ki list chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/ghar-ka-wifi.pdf"
+ },
+ "062-email-800-km": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Timeout ka 1 niyam ⏱️\n\n100 me se 99 request jitne time me hoti hain (p99), timeout usse thoda upar. Aur retry 2 se 3 baar, jitter ke saath.\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "\"Mere machine pe to chal raha hai\" bolne wale dost ko tag karo 😂 Speed aur timeout ke zaroori numbers chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/timeout-aur-speed.pdf"
+ },
+ "063-ek-slash-google": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Deploy se pehle 3 sawaal 🚀\n\n1. Kisi aur ne dekha?\n2. Pehle 1% logon pe jayega?\n3. Undo 2 minute me hoga?\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhari sabse mehngi typing mistake kaunsi thi? 😭 Deploy checklist chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/deploy-checklist.pdf"
  }
 }
