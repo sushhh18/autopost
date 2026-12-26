@@ -1,0 +1,20 @@
+1 fawda, aur lagbhag poore desh ka internet band 😳 Sachchi kahani
+
+1. Saal 2011, Georgia desh. Police ke mutabik 75 saal ki ek mahila purana copper dhoondhte hue khudai kar rahi thi, aur fawda ek fiber cable pe lag gaya
+2. Padosi desh Armenia ka lagbhag 90% internet usi ek cable se aata tha. 32 lakh ka desh, kai ghante offline
+3. Unhone kaha: maine nahi kaata, mujhe to pata hi nahi internet kya hota hai
+4. Asli galti fawde ki nahi, design ki thi. Ek cheez tooti aur sab band. Ise kehte hain SINGLE POINT OF FAILURE
+5. Ilaaj: do raaste (redundancy). Par dono taar ek hi gaddhe me daale, to ek hi fawda dono kaat dega!
+
+🇮🇳 India me: sarkari andaaze ke mutabik khudai se har saal kareeb 10 lakh baar fiber cable katti hai, nuksaan kareeb ₹3,000 crore. Isiliye bani app "Call Before u Dig"
+
+Ab apni app dekho: ek hi server? Ek hi database? Ya wo ek banda jiske paas saare passwords hain?
+
+Tumhare office me wo ek cheez kaun si hai jo tooti to sab band? Comment karo 👇
+Us dost ko bhejo jiska net har hafte kat jata hai
+
+Note: outage 5 se 12 ghante tak bataya gaya hai, alag reports me alag. Mahila ne aarop se inkaar kiya tha. Visuals samjhane ke liye hain.
+Sources: The Guardian via Mail & Guardian, IEEE Spectrum, NPR, AFP via Fox News, Outlook Business (sarkari andaaza)
+Follow @scaleit__up
+
+#systemdesign #internet #technology #techfacts #trending
