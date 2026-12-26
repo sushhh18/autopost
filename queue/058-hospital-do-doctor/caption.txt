@@ -1,0 +1,22 @@
+Raat 2 baje. Hospital me mareez hai, par ek bhi doctor nahi 😳 Aur galti ek database ki thi. Kaise?
+
+Hospital ka rule: kam se kam 1 doctor on call rehna chahiye.
+1. Alice aur Bob dono on call. Dono bimaar, dono ne ek hi pal me LEAVE dabaya
+2. App ne check kiya: abhi kitne on call hain? Dono ko dikha, 2
+3. Dono ko laga, main jaaun to bhi 1 bachega
+4. Dono ki alag-alag row update hui, koi takraav nahi. Result: on call ZERO
+
+Ise WRITE SKEW kehte hain, DDIA book ka famous example. Snapshot isolation bhi ise nahi rokta
+
+Ilaaj:
+✅ Jin rows pe faisla tika hai, unhe lock karo: SELECT ... FOR UPDATE
+✅ Ya SERIALIZABLE isolation: jaise transactions ek ke baad ek chali hon
+
+Tumhari app me aisa bug ho sakta hai? Comment karo 👇
+Backend wale dost ko bhejo
+
+Note: ye DDIA book ka example hai, kisi asli hospital ki ghatna nahi.
+Source: Designing Data-Intensive Applications (Kleppmann), Transactions chapter
+Follow @scaleit__up
+
+#systemdesign #database #backend #coding #trending

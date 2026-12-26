@@ -1,0 +1,19 @@
+Raat 2 baje ex ko "miss you" bhej diya, phir Delete for Everyone daba diya 😮‍💨 Bach gaye? Shayad nahi.
+
+Asal me ye hota hai:
+1. Message deliver hote hi server se hat jaata hai. Ab wo sirf 2 jagah hai: tumhare phone me aur uske phone me
+2. WhatsApp uske phone me ghus ke message nahi mitata. Wo ek chhupa hua message bhejta hai: "wo wala message hata do"
+3. Uska net on hai, to message gayab. Net band hai, to request intezaar karti hai, aur "miss you" waise ka waisa
+4. Notification wo pehle hi dekh chuka ho sakta hai
+
+System design me ise TOMBSTONE kehte hain, yaani kabr ka patthar: cheez ki jagah nishaan lag jaata hai, "yahan kuch tha". Cassandra jaise databases bhi delete aise hi karte hain
+
+⏳ WhatsApp ke hisaab se Delete for Everyone sirf 2 din ke andar chalta hai
+
+Comment mat karo... bas ye reel use bhej do 😏
+
+Note: andar ki process samjhane ke liye simple ki gayi hai (general system design concept). Chat aur naam banaye hue hain.
+Sources: WhatsApp Help Center (How to delete messages), WhatsApp Privacy Policy, Apache Cassandra docs (Tombstones)
+Follow @scaleit__up
+
+#systemdesign #whatsapp #techfacts #coding #trending

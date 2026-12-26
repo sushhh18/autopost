@@ -1,0 +1,20 @@
+Chatbot ne 1 galat rule bataya, aur company ko $812 bharne pade 😳 Sachchi kahani
+
+1. Canada, 2022. Jake ki grandmother guzar gayi. Usne Air Canada ke chatbot se saste ticket ka poocha
+2. Bot bola: abhi poora paisa do, refund baad me maang lena
+3. Asli rule ulta tha: safar ke baad refund nahi
+4. Company boli: chatbot apni galti ka khud zimmedar hai. Tribunal bola: website tumhari, zimmedari bhi tumhari
+
+Aaj ka AI bhi aise hi phans sakta hai: use tumhari company ke rules pata nahi hote, wo bas agla shabd andaaze se lagata hai, poore confidence se
+
+✅ Ilaaj: RAG, yaani OPEN BOOK exam
+Sawaal aaya → rule book se sahi page dhoondha → page + sawaal AI ko diya → sirf usi page se jawab, page number ke saath
+⚠️ Par book purani ho ya page galat, to jawab phir galat. Isliye bot ko "mujhe nahi pata" bolna aana chahiye
+
+Kisi bot ne tumhe kabhi galat bataya hai? Comment karo 👇
+
+Note: $812 Canadian dollar hai (fees aur byaaj ke saath). Us chatbot ke andar kaunsi technology thi, ye public nahi hai. RAG wala hissa general concept hai.
+Sources: Moffatt v. Air Canada (2024 BCCRT 149), CBC, CTV News
+Follow @scaleit__up
+
+#ai #rag #chatbot #techfacts #trending

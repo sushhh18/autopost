@@ -1,0 +1,2 @@
+1 seat, 2 log, dono ka ticket CONFIRM! 🤯 Database ka Lost Update bug #shorts
+2 logon ne ek hi second me Tatkal ticket book kiya aur dono ko same seat mil gayi. Lost update bug kya hai, aur atomic update, lock, compare and set se kaise rukta hai. Simple Hinglish me. General system design concept, kahani banayi hui hai. Source: Designing Data-Intensive Applications (Kleppmann).

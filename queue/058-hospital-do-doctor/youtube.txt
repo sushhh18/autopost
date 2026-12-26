@@ -1,0 +1,2 @@
+Hospital me raat ko EK BHI doctor nahi! 😳 Database ka Write Skew bug #shorts
+2 doctors ne ek saath leave li aur database ne dono ko OK bol diya. Write skew kya hai, snapshot isolation ise kyun nahi rokta, aur FOR UPDATE lock ya serializable isolation se kaise rukta hai. Simple Hinglish me. Example DDIA book (Kleppmann) se, kisi asli hospital ki ghatna nahi.

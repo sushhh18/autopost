@@ -1,0 +1,21 @@
+ATM ne ₹5,000 kaat liye, par note ek bhi nahi diya 😡 Ab kya?
+
+ATM ke andar asal me ye hota hai:
+1. ATM pehle bank se poochta hai, account se paisa katta hai, phir note nikalta hai. Ulta karega to network jaane pe paisa kabhi katega hi nahi
+2. Roller ek-ek note kheenchta hai, sensor ginta hai. 1 muda hua note poori line atka sakta hai
+3. Note bahar nahi gaya, to ATM bank ko "reversal" message bhejta hai: paisa wapas daalo
+4. Wo message raaste me kho gaya to? ATM ki apni diary (journal) me sab likha hota hai. Bank use ATM ke asli cash se milata hai. Ise kehte hain reconciliation
+
+💰 Kaam ki baat: RBI ke 24 December 2026 ke rules
+→ ATM: 5 din (T+5) me paisa wapas nahi, to uske baad roz ₹100
+→ UPI transfer atka: 1 din (T+1), uske baad roz ₹100
+→ Ye apne aap milna chahiye, complaint ki zaroorat nahi
+
+Tumhara paisa kitne din me wapas aaya tha? Comment karo 👇
+Ye us dost ko bhejo jiska paisa abhi bhi atka hai
+
+Note: general system design concept. Machine, ID aur amounts samjhane ke liye hain, har bank/ATM me thoda farak ho sakta hai.
+Sources: Business Standard (RBI Digital Payments Customer Protection Directions 2026), ATMField
+Follow @scaleit__up
+
+#systemdesign #atm #upi #banking #trending

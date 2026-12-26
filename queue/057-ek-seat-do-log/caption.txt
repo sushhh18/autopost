@@ -1,0 +1,22 @@
+Train me 1 seat bachi thi. 2 logon ne ek hi second me BOOK dabaya... aur dono ko CONFIRM mil gaya 🤯 Kaise?
+
+Server har booking pe 3 kaam karta hai: seats padho, check karo, update karo. Ab:
+1. Riya aur Aman, dono ne ek hi pal me padha: seat bachi, 1
+2. Dono ne check kiya: 1 hai na? Haan
+3. Dono ne likha: seat ab 0. Ek update ne doosre ko mita diya
+
+DDIA book ise LOST UPDATE kehti hai. Testing me aksar dikhta hi nahi, kyunki wahan ek time pe ek hi user hota hai
+
+3 ilaaj:
+✅ Atomic update: UPDATE train SET seats = seats - 1 WHERE seats > 0
+✅ Lock: pehla khatam kare, tab doosra padhe
+✅ Compare and set: likho tabhi, jab value wahi ho jo padhi thi
+
+Tumhe kabhi Tatkal mila hai? Comment karo 👇
+Ye reel us dost ko bhejo jo Tatkal me hamesha WL pe atakta hai
+
+Note: kahani, naam, train aur seat banaye hue hain. Ye general system design concept hai, kisi asli booking app ka andar ka system nahi.
+Source: Designing Data-Intensive Applications (Kleppmann), Transactions chapter
+Follow @scaleit__up
+
+#systemdesign #tatkal #database #coding #trending
