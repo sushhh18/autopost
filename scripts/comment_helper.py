@@ -1,7 +1,8 @@
 """Comment helper for the page (official Instagram API only, own account only).
 1. New reel: posts the first comment (a question) once.
 2. Someone comments the reel's keyword: sends them ONE private reply (DM), then a short public reply.
-A comment that already has our reply is never touched again, so no state file is needed.
+3. Someone replies "PDF" to that DM: sends them the guide as a PDF attachment (Instagram allows this for 24 hours after their message).
+A comment or chat that already has our answer is never touched again, so no state file is needed.
 Env: IG_ACCESS_TOKEN, IG_USER_ID, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
 import json, os, random, re, sys, time
 from datetime import datetime, timezone
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 API = os.environ.get("IG_API_BASE") or f"https://graph.instagram.com/{os.environ.get('GRAPH_VERSION') or 'v26.0'}"
 TOKEN, IG_ID = os.environ["IG_ACCESS_TOKEN"], os.environ["IG_USER_ID"]
 DRY = os.environ.get("DRY_RUN", "").lower() in ("1", "true")
+PAGES = os.environ.get("PAGES_BASE", "").rstrip("/")
 MAX_DM = 40                 # per run
 COMMENT_DAYS = 6.5          # Instagram allows a private reply for 7 days
 PAUSE = float(os.environ.get("PAUSE", "3"))
@@ -58,6 +60,49 @@ def wants(text, words):
     return any(f" {w.lower()} " in t for w in words)
 
 
+def say(line):
+    print(line, flush=True)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(line + "\n\n")
+
+
+def pdf_replies(rules, me):
+    """Latest incoming message says "pdf" and we have not written after it -> send the guide."""
+    pdfs = [r for r in rules.values() if r.get("pdf")]
+    if not pdfs:
+        return 0
+    n, waiting = 0, 0
+    d = call("GET", "me/conversations", platform="instagram", limit=20,
+             fields="id,updated_time,messages.limit(8){id,created_time,from,message}")
+    for conv in d.get("data", []):
+        if age_days(conv["updated_time"]) > 0.95:
+            continue
+        ms = sorted(conv.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
+        if not ms or (ms[-1].get("from", {}).get("username") or "").lower() == me:
+            continue                                    # we wrote last: nothing is waiting
+        tail = []
+        while ms and (ms[-1].get("from", {}).get("username") or "").lower() != me:
+            tail.append(ms.pop())
+        ask = next((m for m in tail if wants(m.get("message"), ["pdf", "पीडीएफ"])), None)
+        if not ask or age_days(ask["created_time"]) > 0.95:
+            continue
+        ours = " ".join(m.get("message") or "" for m in ms)
+        rule = next((r for r in pdfs if r["dm"][:40] in ours), pdfs[0])
+        waiting += 1
+        if DRY:
+            continue
+        try:
+            call("POST", f"{IG_ID}/messages", body={"recipient": {"id": ask["from"]["id"]}, "message": {
+                "attachment": {"type": "file", "payload": {"url": f"{PAGES}/{rule['pdf']}"}}}})
+            n += 1
+        except IGError as ex:
+            print("  PDF not sent:", ex)
+        time.sleep(PAUSE)
+    print(f"PDF requests waiting: {waiting}")
+    return n
+
+
 def main():
     rules = json.loads((ROOT / "comment_rules.json").read_text(encoding="utf-8"))
     for name, r in rules.items():
@@ -67,6 +112,9 @@ def main():
     latest = {}
     for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8")):
         latest[p["item"]] = p
+        fc = ROOT / "posted" / p["item"] / "first_comment.txt"      # news reels bring their own first comment
+        if p["item"] not in rules and age_days(p["posted_at"]) < 1.5 and fc.exists():
+            rules[p["item"]] = {"first_comment": fc.read_text(encoding="utf-8").strip()}
     sent, failed, seen = 0, 0, 0
     for name, r in rules.items():
         p = latest.get(name)
@@ -110,18 +158,19 @@ def main():
             call("POST", f"{c['id']}/replies", message=random.choice(r["reply_ok"]) if ok else r["reply_fail"])
             sent, failed = sent + ok, failed + (not ok)
             time.sleep(PAUSE)
-    if DRY:
-        # does this token have the message permission too?
-        try:
-            call("GET", "me/conversations", platform="instagram", limit=1)
-            print("DM permission: OK")
-        except IGError as ex:
-            print("DM permission: NAHI ->", ex)
-    print(f"done: {seen} comments seen, {sent} DMs sent, {failed} not deliverable")
+    say("Comment permission: OK")
+    guides = 0
+    try:
+        guides = pdf_replies(rules, me)
+        say("DM permission: OK")
+    except IGError as ex:
+        say(f"DM permission: NAHI -> {ex}")
+    say(f"done: {seen} comments seen, {sent} DMs sent, {failed} not deliverable, {guides} PDFs sent")
 
 
 if __name__ == "__main__":
     try:
         main()
     except IGError as ex:
+        say(f"Check FAIL: {ex}")
         sys.exit(f"::error::Instagram: {ex}")

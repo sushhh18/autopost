@@ -1,16 +1,38 @@
 {
  "055b2-ai-ko-gmail-se-jodo": {
-  "words": ["mcp", "एमसीपी"],
-  "dm": "Ye lo, AI + Gmail ki 5 ready lines 👇\n\n1. Subah: Aaj ke unread emails dekho. Jinka jawab mujhe aaj hi dena hai, unhe sabse upar rakho.\n2. Meeting: Meri agli meeting se jude saare emails dhoondo aur 5 points me batao.\n3. Bill: Is mahine ke saare bills aur unki last date ki list banao.\n4. Follow up: Mere kaunse emails ka jawab 3 din se nahi aaya?\n5. Safai: Un newsletters ki list banao jo mahine bhar se unread pade hain.\n\nSetup: Claude > Customize > Connectors > Gmail > Connect. Pehle bhejne aur delete karne ki permission \"pehle poochhe\" pe rakhna.\n\nKaam aaya? To reel us dost ko bhej do jiske inbox me hazaaron unread hain 😄",
-  "reply_ok": ["DM kar diya 📩 Message requests bhi dekh lena", "Bhej diya! DM ya message requests check karo 📩", "Aa gaya hoga DM me 📩 Kaunsi line sabse kaam ki lagi?"],
+  "words": [
+   "mcp",
+   "एमसीपी"
+  ],
+  "dm": "Ye lo, AI + Gmail ki 5 ready lines 👇\n\n1. Subah: Aaj ke unread emails dekho. Jinka jawab mujhe aaj hi dena hai, unhe sabse upar rakho.\n2. Meeting: Meri agli meeting se jude saare emails padho aur 5 points me batao.\n3. Bill: Is mahine ke saare bills aur unki last date ki list banao.\n4. Follow up: Kiska reply 3 din se nahi aaya?\n5. Safai: Un newsletters ki list banao jo mahine bhar se unread pade hain.\n\n10 lines + setup + safety wali poori PDF guide free hai 📄\nBas \"PDF\" likh kar reply kar do, yahin bhej dunga.",
+  "reply_ok": [
+   "DM kar diya 📩 Message requests bhi dekh lena",
+   "Bhej diya! DM ya message requests check karo 📩",
+   "Aa gaya hoga DM me 📩 Kaunsi line sabse kaam ki lagi?"
+  ],
   "reply_fail": "DM nahi ja paya 😕 Line caption me hai, wahan se copy kar lo 👆",
-  "first_comment": "\"MCP\" likho, AI ki 5 ready lines DM kar dunga 📩 Aur sach batao, tumhare inbox me abhi kitne unread hain? 😅"
+  "first_comment": "\"MCP\" likho, AI ki 5 ready lines DM kar dunga 📩 Aur sach batao, tumhare inbox me abhi kitne unread hain? 😅",
+  "pdf": "pdf/ai-gmail-guide.pdf"
  },
- "055c-atm-note-nahi": {"first_comment": "Tumhara paisa sabse zyada kitne din baad wapas aaya tha? 5 din se upar walo, haazri lagao ✋"},
- "055d-delete-for-everyone": {"first_comment": "Sach batao, Delete for Everyone sabse zyada kiske liye use kiya hai? 😏 Ex, boss ya family group?"},
- "055e-resume-chhupi-line": {"first_comment": "Kitni jagah apply kiya aur kitno ka reply aaya? Number likho 👇 HR walo, tum resume khud padhte ho ya AI? 👀"},
- "055f-chatbot-812-dollar": {"first_comment": "Kis app ka chatbot sabse zyada dimaag khaata hai? 😂 Naam likho 👇"},
- "056-double-payment": {"first_comment": "Double payment hua tha to kitne din me wapas aaya? Ya abhi tak wait kar rahe ho? 😅"},
- "057-ek-seat-do-log": {"first_comment": "Tatkal me tumhara record kya hai? Confirm mila tha ya WL? Number batao 😭"},
- "058-hospital-do-doctor": {"first_comment": "Backend walo, production me sabse ajeeb bug kaunsa mila tha? Kahani sunao 👇"}
+ "055c-atm-note-nahi": {
+  "first_comment": "Tumhara paisa sabse zyada kitne din baad wapas aaya tha? 5 din se upar walo, haazri lagao ✋"
+ },
+ "055d-delete-for-everyone": {
+  "first_comment": "Sach batao, Delete for Everyone sabse zyada kiske liye use kiya hai? 😏 Ex, boss ya family group?"
+ },
+ "055e-resume-chhupi-line": {
+  "first_comment": "Kitni jagah apply kiya aur kitno ka reply aaya? Number likho 👇 HR walo, tum resume khud padhte ho ya AI? 👀"
+ },
+ "055f-chatbot-812-dollar": {
+  "first_comment": "Kis app ka chatbot sabse zyada dimaag khaata hai? 😂 Naam likho 👇"
+ },
+ "056-double-payment": {
+  "first_comment": "Double payment hua tha to kitne din me wapas aaya? Ya abhi tak wait kar rahe ho? 😅"
+ },
+ "057-ek-seat-do-log": {
+  "first_comment": "Tatkal me tumhara record kya hai? Confirm mila tha ya WL? Number batao 😭"
+ },
+ "058-hospital-do-doctor": {
+  "first_comment": "Backend walo, production me sabse ajeeb bug kaunsa mila tha? Kahani sunao 👇"
+ }
 }

@@ -5,6 +5,9 @@ name: Comment helper
 on:
   schedule:
     - cron: "*/20 * * * *"
+  push:
+    branches: [main]
+    paths: ["comment_check.txt"]     # Mac se check: is file ko badal kar push karo, sirf report aati hai
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,10 +31,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests
       - name: Comments
-        if: github.event_name == 'workflow_dispatch' || hashFiles('comment_helper.on') != ''
+        if: github.event_name != 'schedule' || hashFiles('comment_helper.on') != ''
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          PAGES_BASE: ${{ vars.PAGES_BASE }}
+          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '' }}
         run: python scripts/comment_helper.py
