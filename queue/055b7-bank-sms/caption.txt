@@ -1,0 +1,25 @@
+Chai ke ₹20 diye... aur bank ka SMS ab nahi aayega! ☕📩
+1 January 2027 se ₹500 tak ke payment ka SMS bank ke liye zaroori nahi hai, isliye kai bank ise band kar rahe hain:
+
+📅 HDFC: 1 January (₹500 tak ke UPI)
+📅 ICICI: 7 January
+📅 Axis: 15 January
+✅ ₹500 se upar: SMS aana zaroori hai
+✅ Email: har payment ka aata rahega
+
+Aaj hi 3 kaam:
+1. Bank mein apna sahi email daalo
+2. UPI app ki notification chalu rakho
+3. Hafte mein ek baar history dekho (₹1 ya ₹10 ka anjaan payment = khatra!)
+
+Thagi ho jaye to 5 din ke andar bank ko AUR 1930 / cybercrime.gov.in pe batao.
+
+📄 Kis bank ka SMS kab band hoga aur muavza kaise milega, sab ek PDF mein. Comment mein likho PDF, aur follow kar lo.
+💬 Aur apne bank ka naam bhi likho!
+
+Source: RBI ke naye niyam (1 Jan 2027 se), bank ke notice, NPCI (Nov 2026).
+Note: bank SMS "kyun" band kar rahe hain, uski official wajah nahi batayi gayi. Kharcha aur alert fatigue wali baat hamara samjhaav hai. ₹10,000 par ₹8,500 sirf udaharan hai: 85% ya ₹25,000, jo kam ho, ₹50,000 tak ke nuksaan par, zindagi mein ek baar. Ye un logon ke liye bhi hai jinse OTP galti se chala gaya, par 5 din ke andar batana zaroori hai.
+
+@scaleit__up
+
+#upi #banking #rbi #cybersecurity #trending

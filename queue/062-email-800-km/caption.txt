@@ -1,0 +1,24 @@
+"Hamara email 800 km se AAGE nahi jata!" 📧 IT wala hansa... phir map dekha 😨 Sachchi kahani
+
+Professor ke paas map tha. 800 km ke ghere ke andar sab email pahunch rahe the. Bahar ek bhi nahi!
+
+Wajah:
+1. Server ka system update hua, aur ek setting bigad gayi
+2. Setting thi TIMEOUT: "doosre server ke jawab ka kitni der wait karna hai". Wo ban gayi ZERO
+3. Us purani machine pe zero ka matlab nikla kareeb 3 millisecond
+4. 3 millisecond mein roshni jati hai kareeb 900 km!
+5. Jo server usse door tha, uska jawab aane se pehle hi line kat jati thi
+
+Yaani email ko ROSHNI KI RAFTAAR ne roka tha 🤯
+
+💡 Sabak: timeout bahut kam, to sahi kaam bhi kat jayega. Bahut zyada, to sab atak jayega.
+
+📄 Timeout aur speed ke zaroori numbers ki PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+Us dost ko tag karo jo bolta hai "mere machine pe to chal raha hai" 😂
+
+Note: asli kahani 500 mile se thoda upar ki hai, yaani 800 km+. Lekhak khud kehte hain ki kuch technical baatein aasaan ki gayi hain.
+Source: Trey Harris, "The case of the 500-mile email" (2002).
+
+@scaleit__up
+
+#coding #techfacts #programming #email #trending

@@ -1,0 +1,22 @@
+Ek gaana bajao... aur laptop BAND! Aur paas wala laptop bhi 😳 Sachchi kahani
+
+Windows XP ka zamaana. Janet Jackson ka "Rhythm Nation" bajte hi kuch laptop crash ho jate the. Virus nahi. Software ki galti bhi nahi.
+
+1. Us zamaane ki hard disk mein plate ghoomti thi: 5,400 chakkar per minute
+2. Uske upar data padhne wali baanh, baal se bhi kam doori pe
+3. Har cheez ki apni ek frequency hoti hai. Jhoole ko sahi time pe dhakka do, wo upar jata rahega: ise kehte hain RESONANCE
+4. Gaane mein wahi frequency thi jo us hard disk ki thi. Disk kaanpi, laptop band
+5. Ilaaj? Company ne ek audio FILTER laga diya jo wo frequency gaane se hata deta tha 🤯
+
+Baad mein ise security ki list mein number bhi mila: CVE-2022-38392.
+Daro mat, SSD mein kuch ghoomta hi nahi.
+
+📄 Aise 6 ajeeb par sachche bugs ki PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+Us dost ko bhejo jiska laptop sabse purana hai 😂
+
+Note: jhoola samjhane ke liye hai, disk ka scale badla hua hai. Reel mein asli gaana nahi bajaya gaya. Laptop company ka naam bataya nahi gaya tha.
+Sources: Raymond Chen, Microsoft (August 2022), MITRE CVE list.
+
+@scaleit__up
+
+#techfacts #laptop #coding #physics #trending

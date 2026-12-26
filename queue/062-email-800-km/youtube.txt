@@ -1,0 +1,6 @@
+Email 800 km se aage nahi jata tha! Roshni ki raftaar wala bug (sachchi kahani)
+Ek server ka timeout zero ho gaya, aur email sirf 800 km ke ghere tak pahunchne lage. 3 millisecond, roshni aur timeout ka rishta, aasaan bhasha mein.
+
+Source: Trey Harris, The case of the 500-mile email (2002). Kuch baatein aasaan karke batayi gayi hain.
+
+#coding #programming #shorts #techinhindi #techfacts

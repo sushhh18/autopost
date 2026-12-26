@@ -1,0 +1,6 @@
+Ek gaana bajao aur laptop crash! Hard disk ka sabse ajeeb bug (sachchi kahani)
+Windows XP ke zamaane mein ek gaana kuch laptop crash kar deta tha, aur paas rakhe laptop bhi. Wajah: resonance. Hard disk, frequency aur audio filter, aasaan bhasha mein.
+
+Sources: Raymond Chen, Microsoft (August 2022), CVE-2022-38392. Asli gaana reel mein nahi bajaya gaya.
+
+#techfacts #laptop #shorts #techinhindi #coding

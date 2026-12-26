@@ -1,0 +1,21 @@
+1 January se WhatsApp ka naya niyam: SIM BINDING 📱🔒
+Kya raat 12 baje sabka WhatsApp band ho jayega? Nahi. Asli baat ye hai:
+
+✅ NAYA account: usi number ki SIM, usi phone mein honi chahiye
+✅ PURANA account: achanak band nahi hoga. App check karegi → pehle message → phir dheere dheere rok → aakhir mein logout ho sakta hai (SIM lagate hi dobara login)
+✅ WhatsApp Web chalta rahega, laptop mein SIM nahi daalni
+
+Aaj hi 3 kaam:
+1. Dekho ki WhatsApp wala number chalu hai
+2. Uski SIM usi phone mein rakho
+3. Two step verification on karo
+
+📄 1 January ke saare naye niyam (WhatsApp, bank, UPI) ek PDF mein chahiye? Comment mein likho PDF, aur follow kar lo.
+👨‍👩‍👧 Ghar ke group mein bhej do, mummy papa sabse pehle poochhenge!
+
+Source: Department of Telecom / PIB ka bayaan (12 Dec 2026), Business Today, Inc42.
+Note: ye niyam sirf WhatsApp ka nahi, aise dusre messaging apps par bhi hai. IMSI aur UPI wala hissa aasaan bhasha mein samjhaya gaya general concept hai, WhatsApp ka andar ka setup nahi. Screens hamare apne banaye hue hain.
+
+@scaleit__up
+
+#whatsapp #simbinding #cybersecurity #techinhindi #trending

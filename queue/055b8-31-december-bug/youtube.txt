@@ -1,0 +1,6 @@
+31 December ko sabke music player ek saath band ho gaye! 1 din ka bug (sachchi kahani)
+2008, Microsoft Zune: leap year ka 366va din, aur code ka ek loop jo kabhi khatam nahi hua. Ilaaj? Kuch mat karo, 1 January tak ruko. Edge cases aasaan bhasha mein.
+
+Sources: Microsoft ka official jawab (31 Dec 2008), us clock driver ka public code. Code aasaan karke dikhaya gaya hai.
+
+#coding #programming #shorts #techinhindi #newyear

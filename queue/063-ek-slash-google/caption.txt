@@ -1,0 +1,23 @@
+Sirf EK nishaan "/" ... aur Google ne poore INTERNET ko khatarnak bata diya! 😱 Sachchi kahani
+
+31 January 2009. Kuch bhi search karo, har website ke neeche chetavni: ye site aapke computer ko nuksaan pahuncha sakti hai. News, hospital, sab khatarnak! Hack nahi, virus nahi.
+
+1. Google ke paas kharab websites ki ek list hai. Har result usse milaya jata hai
+2. Us din list update hui, aur galti se ek line mein likh gaya sirf "/"
+3. "/" to HAR link mein hota hai!
+4. Bas, sab kuch list se match ho gaya
+5. Har user ko kareeb 40 minute tak yahi dikha, phir engineers ne purani list wapas laga di
+
+💡 Sabak: galti code mein nahi, DATA mein thi. Isliye config badalna bhi utna hi khatarnak hai jitna code badalna.
+
+Har badlaav se pehle 3 cheezein: kisi aur se CHECK, pehle 1% logon pe, aur UNDO taiyar.
+
+📄 Deploy checklist ki PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+💬 Tumhari sabse mehngi typing mistake kaunsi thi?
+
+Note: screens hamare apne banaye hue hain, list ki sites farzi hain. "1% pehle" general system design hai.
+Source: Google Blog, "This site may harm your computer" (31 January 2009).
+
+@scaleit__up
+
+#google #coding #programming #techfacts #trending

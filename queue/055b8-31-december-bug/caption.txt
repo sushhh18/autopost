@@ -1,0 +1,23 @@
+31 December ki subah, ek hi company ke music player, duniya bhar mein EK SAATH band 😳 Sachchi kahani
+
+Saal 2008. Microsoft ka Zune (30GB wala model). On karo, aur wahin atak jaye. Virus nahi, hack nahi. Wajah: saal mein 1 din zyada!
+
+1. 2008 leap year tha, yaani 366 din
+2. Player ka code din ginkar saal nikaalta tha: "jab tak din 365 se zyada hain, chalte raho"
+3. 31 December ko din the theek 366
+4. 365 se zyada? Haan, to rukna nahi. 366 se zyada? Nahi, to kuch karna nahi
+5. Bas... ghoomta raha 🔁
+
+Microsoft ka ilaaj? Kuch mat karo. Battery khatam hone do, 1 January tak ruko. Aur sach mein, agle din sab theek!
+
+💡 Sabak: code beech mein nahi, KINAARE pe toot-ta hai. Pehla din, aakhri din, zero, leap year. Inhe kehte hain EDGE CASES, aur interview mein yahi poocha jata hai.
+
+📄 Date aur time ke 6 mashoor bugs + test list ki PDF chahiye? Comment mein likho PDF, aur follow kar lo.
+Us dost ko bhejo jo 31 ki raat ko deploy karne wala hai 😂
+
+Note: code aasaan karke dikhaya gaya hai. Player ka design hamara apna banaya hua hai, asli Zune jaisa nahi.
+Sources: Microsoft ka official jawab (31 Dec 2008), aur us clock driver ka public code.
+
+@scaleit__up
+
+#coding #programming #newyear #techfacts #trending
