@@ -4,7 +4,8 @@
 3. Someone replies anything to that DM ("Haan", "PDF", an emoji): sends them that reel's guide as a PDF attachment, once
    (Instagram allows this for 24 hours after their message). Writing "PDF" again gets it again.
 A comment or chat that already has our answer is never touched again, so no state file is needed.
-Env: IG_ACCESS_TOKEN, IG_USER_ID, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
+4. WATCH_MIN: after the first pass it stays that many minutes and looks again every minute, so new comments get a quick answer.
+Env: IG_ACCESS_TOKEN, IG_USER_ID, WATCH_MIN, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
 import json, os, random, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,9 @@ PAGES = os.environ.get("PAGES_BASE", "").rstrip("/")
 MAX_DM = 40                 # per run
 COMMENT_DAYS = 6.5          # Instagram allows a private reply for 7 days
 PAUSE = float(os.environ.get("PAUSE", "3"))
+WATCH = float(os.environ.get("WATCH_MIN") or 0)
+EVERY = float(os.environ.get("WATCH_EVERY", "60"))      # seconds between two looks
+DONE = set()                # answered in this run; Instagram can take a while to show our own replies
 
 
 class IGError(Exception):
@@ -68,7 +72,7 @@ def say(line):
             f.write(line + "\n\n")
 
 
-def pdf_replies(rules, me, latest):
+def pdf_replies(rules, me, latest, quiet=False):
     """They wrote after our DM and we have not answered yet -> send that reel's guide."""
     pdfs = [r for r in rules.values() if r.get("pdf")]
     if not pdfs:
@@ -98,11 +102,12 @@ def pdf_replies(rules, me, latest):
             if any((m.get("from", {}).get("username") or "").lower() == me for m in ms[idx + 1:]):
                 continue                                # this guide was already sent
             ask = tail[0]
-        if age_days(ask["created_time"]) > 0.95:
+        if age_days(ask["created_time"]) > 0.95 or ask["id"] in DONE:
             continue
         waiting += 1
         if DRY:
             continue
+        DONE.add(ask["id"])
         try:
             call("POST", f"{IG_ID}/messages", body={"recipient": {"id": ask["from"]["id"]}, "message": {
                 "attachment": {"type": "file", "payload": {"url": f"{PAGES}/{rule['pdf']}"}}}})
@@ -110,11 +115,13 @@ def pdf_replies(rules, me, latest):
         except IGError as ex:
             print("  PDF not sent:", ex)
         time.sleep(PAUSE)
-    print(f"PDF requests waiting: {waiting}")
+    if waiting or not quiet:
+        print(f"PDF requests waiting: {waiting}")
     return n
 
 
-def main():
+def main(max_age=30, quiet=False):
+    """One look at comments and chats. Returns how many answers went out."""
     rules = json.loads((ROOT / "comment_rules.json").read_text(encoding="utf-8"))
     for name, r in rules.items():
         if "dm" in r and len(r["dm"].encode()) > 1000:
@@ -129,16 +136,18 @@ def main():
     sent, failed, seen = 0, 0, 0
     for name, r in rules.items():
         p = latest.get(name)
-        if not p or not p.get("media_id") or age_days(p["posted_at"]) > 30:
+        if not p or not p.get("media_id") or age_days(p["posted_at"]) > max_age:
             continue
         cs = comments(p["media_id"])
         own = [c for c in cs if (c.get("username") or "").lower() == me]
         others = [c for c in cs if (c.get("username") or "").lower() != me]
         seen += len(others)
-        print(f"{name}: {len(others)} comments")
-        if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5:
+        if not quiet:
+            print(f"{name}: {len(others)} comments")
+        if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5 and name not in DONE:
             print("  first comment:", "would post" if DRY else "posting")
             if not DRY:
+                DONE.add(name)
                 call("POST", f"{p['media_id']}/comments", message=r["first_comment"])
         if "dm" not in r:
             continue
@@ -147,16 +156,18 @@ def main():
         todo = []
         for c in sorted(others, key=lambda c: c["timestamp"]):
             u = (c.get("username") or c["id"]).lower()
-            if u in done or not wants(c.get("text"), r["words"]) or age_days(c["timestamp"]) > COMMENT_DAYS:
+            if u in done or (name, u) in DONE or not wants(c.get("text"), r["words"]) or age_days(c["timestamp"]) > COMMENT_DAYS:
                 continue
             done.add(u)
             todo.append(c)
-        print(f"  keyword: {len(todo)} waiting")
+        if todo or not quiet:
+            print(f"  keyword: {len(todo)} waiting")
         if DRY:
             continue
         for c in todo:
             if sent + failed >= MAX_DM:
                 break
+            DONE.add((name, (c.get("username") or c["id"]).lower()))
             try:
                 call("POST", f"{IG_ID}/messages", body={"recipient": {"comment_id": c["id"]}, "message": {"text": r["dm"]}})
                 ok = True
@@ -169,19 +180,53 @@ def main():
             call("POST", f"{c['id']}/replies", message=random.choice(r["reply_ok"]) if ok else r["reply_fail"])
             sent, failed = sent + ok, failed + (not ok)
             time.sleep(PAUSE)
-    say("Comment permission: OK")
+    if not quiet:
+        say("Comment permission: OK")
     guides = 0
     try:
-        guides = pdf_replies(rules, me, latest)
-        say("DM permission: OK")
+        guides = pdf_replies(rules, me, latest, quiet)
+        if not quiet:
+            say("DM permission: OK")
     except IGError as ex:
         say(f"DM permission: NAHI -> {ex}")
-    say(f"done: {seen} comments seen, {sent} DMs sent, {failed} not deliverable, {guides} PDFs sent")
+    if sent or failed or guides or not quiet:
+        say(f"done: {seen} comments seen, {sent} DMs sent, {failed} not deliverable, {guides} PDFs sent")
+    return sent + guides
+
+
+def newest_age():
+    try:
+        return min(age_days(p["posted_at"]) for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8")))
+    except (ValueError, OSError):
+        return 99
+
+
+def watch():
+    """Stay a while: long when a reel is fresh, short otherwise. Every answer keeps us 10 more minutes (up to the limit)."""
+    start = time.time()
+    limit = start + WATCH * 60
+    end = limit if newest_age() < 3 / 24 else min(limit, start + 10 * 60)
+    total, bad = 0, 0
+    while time.time() + EVERY <= end:
+        time.sleep(EVERY)
+        try:
+            n = main(max_age=3, quiet=True)
+            total, bad = total + n, 0
+            if n:
+                end = max(end, min(limit, time.time() + 600))
+        except (IGError, requests.RequestException) as ex:
+            bad += 1
+            print("  look failed:", type(ex).__name__, ex if isinstance(ex, IGError) else "")
+            if bad >= 5:
+                raise
+    say(f"watched {round((time.time() - start) / 60)} min, {total} more answers")
 
 
 if __name__ == "__main__":
     try:
         main()
+        if WATCH and not DRY:
+            watch()
     except IGError as ex:
         say(f"Check FAIL: {ex}")
         sys.exit(f"::error::Instagram: {ex}")

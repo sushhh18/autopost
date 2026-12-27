@@ -1,13 +1,18 @@
 name: Comment helper
 
-# Every run: posts the first comment on a new reel, and DMs people who commented the keyword.
-# "dry_run" only reports. cron-job.org can call this every 15 minutes with {"ref":"main","inputs":{"dry_run":"false"}}.
+# Posts the first comment on a new reel, and DMs people who commented the keyword (then the PDF when they reply).
+# It starts by itself: 1) right after "Post next reel", 2) on GitHub's own timer (often hours late),
+# 3) when comment_check.txt is pushed: "CHALAO" in the file = really answer, anything else = only a report.
+# cron-job.org can also call it with {"ref":"main","inputs":{"dry_run":"false"}}.
 on:
   schedule:
     - cron: "*/20 * * * *"
+  workflow_run:
+    workflows: ["Post next reel"]
+    types: [completed]
   push:
     branches: [main]
-    paths: ["comment_check.txt"]     # Mac se check: is file ko badal kar push karo, sirf report aati hai
+    paths: ["comment_check.txt"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,19 +28,33 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /comment_rules.json
+            /posted.json
+            /comment_helper.on
+            /comment_check.txt
+            /posted/*/first_comment.txt
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q requests
       - name: Comments
-        if: github.event_name != 'schedule' || hashFiles('comment_helper.on') != ''
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || hashFiles('comment_helper.on') != ''
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
           PAGES_BASE: ${{ vars.PAGES_BASE }}
-          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '' }}
-        run: python scripts/comment_helper.py
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '' }}
+          WATCH_MIN: ${{ (github.event_name == 'workflow_run' || github.event_name == 'push') && '90' || '10' }}
+        run: |
+          if [ "$EVENT" = push ] && ! grep -q CHALAO comment_check.txt; then export DRY_RUN=1; fi
+          python scripts/comment_helper.py
