@@ -21,6 +21,7 @@ COMMENT_DAYS = 6.5          # Instagram allows a private reply for 7 days
 PAUSE = float(os.environ.get("PAUSE", "3"))
 WATCH = float(os.environ.get("WATCH_MIN") or 0)
 EVERY = float(os.environ.get("WATCH_EVERY", "60"))      # seconds between two looks
+CHATS, MSGS = {}, {}        # chats and messages we already read in this run
 DONE = set()                # answered in this run; Instagram can take a while to show our own replies
 
 
@@ -72,6 +73,27 @@ def say(line):
             f.write(line + "\n\n")
 
 
+def mine(m, me):
+    f = m.get("from") or {}
+    return (f.get("username") or "").lower() == me or str(f.get("id")) == str(IG_ID)
+
+
+def thread(cid, me):
+    """The newest messages of one chat, oldest first. The list gives only ids, so every message is asked for by itself."""
+    out = []
+    ids = sorted(call("GET", cid, fields="messages").get("messages", {}).get("data", []), key=lambda m: m.get("created_time", ""), reverse=True)
+    for m in ids[:8]:
+        if not m.get("from") or "message" not in m:
+            if m["id"] not in MSGS:
+                MSGS[m["id"]] = call("GET", m["id"], fields="id,created_time,from,to,message")
+                time.sleep(0.5 if PAUSE else 0)          # Instagram allows 2 of these a second
+            m = MSGS[m["id"]]
+        out.append(m)
+        if len(out) == 1 and mine(m, me):                # we wrote last: no need to read the rest
+            break
+    return sorted(out, key=lambda m: m["created_time"])
+
+
 def pdf_replies(rules, me, latest, quiet=False):
     """They wrote after our DM and we have not answered yet -> send that reel's guide."""
     pdfs = [r for r in rules.values() if r.get("pdf")]
@@ -79,16 +101,22 @@ def pdf_replies(rules, me, latest, quiet=False):
         return 0
     newest = max((n for n, r in rules.items() if r.get("pdf") and n in latest), key=lambda n: latest[n]["posted_at"], default=None)
     n, waiting = 0, 0
-    d = call("GET", "me/conversations", platform="instagram", limit=50,
-             fields="id,updated_time,messages.limit(12){id,created_time,from,message}")
-    for conv in d.get("data", []):
-        if age_days(conv["updated_time"]) > 0.95:
+    convs = call("GET", "me/conversations", platform="instagram", limit=50, fields="id,updated_time").get("data", [])
+    fresh = [c for c in convs if not c.get("updated_time") or age_days(c["updated_time"]) < 0.95]
+    look = [c for c in fresh if not c.get("updated_time") or CHATS.get(c["id"]) != c["updated_time"]]     # unchanged chats need no second look
+    theirs = 0
+    for conv in look[:40]:
+        try:
+            ms = thread(conv["id"], me)
+        except IGError as ex:
+            print("  chat not readable:", ex)
             continue
-        ms = sorted(conv.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
-        if not ms or (ms[-1].get("from", {}).get("username") or "").lower() == me:
+        CHATS[conv["id"]] = conv.get("updated_time")
+        if not ms or mine(ms[-1], me):
             continue                                    # we wrote last: nothing is waiting
+        theirs += 1
         tail = []
-        while ms and (ms[-1].get("from", {}).get("username") or "").lower() != me:
+        while ms and not mine(ms[-1], me):
             tail.append(ms.pop())
         ask = next((m for m in tail if wants(m.get("message"), ["pdf", "पीडीएफ"])), None)
         # newest of our messages that is a reel DM, and what we wrote after it
@@ -99,7 +127,7 @@ def pdf_replies(rules, me, latest, quiet=False):
                 continue                                # a normal chat, not ours to answer
             rule = rules[newest] if newest else pdfs[0]      # they wrote "PDF" on their own: newest reel's guide
         elif not ask:
-            if any((m.get("from", {}).get("username") or "").lower() == me for m in ms[idx + 1:]):
+            if any(mine(m, me) for m in ms[idx + 1:]):
                 continue                                # this guide was already sent
             ask = tail[0]
         if age_days(ask["created_time"]) > 0.95 or ask["id"] in DONE:
@@ -115,8 +143,8 @@ def pdf_replies(rules, me, latest, quiet=False):
         except IGError as ex:
             print("  PDF not sent:", ex)
         time.sleep(PAUSE)
-    if waiting or not quiet:
-        print(f"PDF requests waiting: {waiting}")
+    if look or not quiet:                               # counts only, no names
+        print(f"chats: {len(convs)} seen by the app, {len(look)} new, {theirs} waiting for us, {waiting} want a PDF")
     return n
 
 
