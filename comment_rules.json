@@ -16,7 +16,7 @@
   "first_comment": "\"MCP\" likho, AI ki 5 ready lines DM kar dunga 📩 Aur sach batao, tumhare inbox me abhi kitne unread hain? 😅",
   "pdf": "pdf/ai-gmail-guide.pdf"
  },
- "055b5-ai-shaadi": {
+ "055bc-ai-shaadi": {
   "words": [
    "pdf",
    "पीडीएफ"
@@ -285,5 +285,50 @@
   "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
   "first_comment": "Tumhare bag se sabse ajeeb cheez kya nikli hai airport pe? 😂 Cabin aur check-in ki poori list chahiye to \"PDF\" likho 📩",
   "pdf": "pdf/airport-bag-list.pdf"
+ },
+ "055b3-7-bank-ek-mahina": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Bank band ho to 3 baatein 🏦\n\n1. Ruko, app band hona paisa jaana nahi hai\n2. \"Bank chalu karo\" wala link mat kholo\n3. Paisa kate to turant 1930\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Bas ek number likho: tumhare kitne bank account hain? 👇 10 minute ki bank safety checklist chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/bank-safety-checklist.pdf"
+ },
+ "055ba-whatsapp-se-arattai": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Chat private hai? 3 check 🔒\n\n1. Linked devices me anjaan phone?\n2. Two-step verification ON\n3. Backup bhi encrypted\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Ek shabd me batao: WhatsApp, ya Arattai? 👇 Chat private hai ya nahi, ye check karne ki PDF chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/chat-private-check.pdf"
+ },
+ "055bb-algorithm-off": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Feed tumhare haath me 🎛️\n\n1. Home pe upar: Following\n2. Your Algorithm me topic badlo\n3. Not interested dabao\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Ek shabd me batao: algorithm ON, ya OFF? 👇 Apna feed theek karne wali PDF chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/feed-apne-haath-me.pdf"
  }
 }
