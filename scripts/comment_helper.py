@@ -142,16 +142,17 @@ def main(max_age=30, quiet=False):
         own = [c for c in cs if (c.get("username") or "").lower() == me]
         others = [c for c in cs if (c.get("username") or "").lower() != me]
         seen += len(others)
+        try:                                            # does Instagram hide comments from the app? (happens while the app is not Live)
+            total = call("GET", p["media_id"], fields="comments_count").get("comments_count", 0)
+        except IGError:
+            total = None
+        shown = len(cs) + sum(len(c.get("replies", {}).get("data", [])) for c in cs)
+        blind = total is None or (total > 0 and not cs)  # we cannot see what is there, so never add a comment of our own
         if not quiet:
             print(f"{name}: {len(others)} comments")
-            try:                                        # does Instagram hide comments from the app? (happens while the app is not Live)
-                total = call("GET", p["media_id"], fields="comments_count").get("comments_count", 0)
-            except IGError:
-                total = 0
-            shown = len(cs) + sum(len(c.get("replies", {}).get("data", [])) for c in cs)
-            if total > shown:
+            if total and total > shown:
                 say(f"DHYAN DO: reel pe {total} comments hain, app ko sirf {shown} dikhe. Meta app shayad abhi Live nahi hai.")
-        if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5 and name not in DONE:
+        if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5 and name not in DONE and not blind:
             print("  first comment:", "would post" if DRY else "posting")
             if not DRY:
                 DONE.add(name)
