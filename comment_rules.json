@@ -270,5 +270,20 @@
   "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
   "first_comment": "Tumhari sabse mehngi typing mistake kaunsi thi? 😭 Deploy checklist chahiye to \"PDF\" likho 📩",
   "pdf": "pdf/deploy-checklist.pdf"
+ },
+ "064-airport-xray": {
+  "words": [
+   "pdf",
+   "पीडीएफ"
+  ],
+  "dm": "Airport bag, 3 line me 🧳\n\nPower bank: sirf cabin me\nChaaku, kainchi, masala: sirf check-in me\nSookha nariyal: kahin nahi\n\nPoori PDF chahiye? Bas \"Haan\" likh kar reply kar do 📄",
+  "reply_ok": [
+   "Bhej diya 📩 DM ya message requests check karo",
+   "DM kar diya! Message requests bhi dekh lena 📩",
+   "Aa gaya hoga DM me 📩 Wahan \"Haan\" likh dena, PDF turant mil jayegi"
+  ],
+  "reply_fail": "DM nahi ja paya 😕 Tumhari message request band ho sakti hai. Mujhe DM me \"PDF\" likh do, bhej dunga 📩",
+  "first_comment": "Tumhare bag se sabse ajeeb cheez kya nikli hai airport pe? 😂 Cabin aur check-in ki poori list chahiye to \"PDF\" likho 📩",
+  "pdf": "pdf/airport-bag-list.pdf"
  }
 }
