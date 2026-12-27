@@ -3,7 +3,7 @@ name: Comment helper
 # Posts the first comment on a new reel, and DMs people who commented the keyword (then the PDF when they reply).
 # It starts by itself: 1) right after "Post next reel", 2) on GitHub's own timer (often hours late),
 # 3) when comment_check.txt is pushed: "CHALAO" in the file = really answer, anything else = only a report.
-# cron-job.org can also call it with {"ref":"main","inputs":{"dry_run":"false"}}.
+# 4) cron-job.org calls it every 5 minutes with {"ref":"main","inputs":{"dry_run":"false"}}.
 on:
   schedule:
     - cron: "*/20 * * * *"
@@ -20,7 +20,9 @@ on:
         type: boolean
         default: true
 
-concurrency: comment-helper
+concurrency:
+  group: comment-helper
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'workflow_run' }}
 
 permissions:
   contents: read
@@ -54,7 +56,8 @@ jobs:
           PAGES_BASE: ${{ vars.PAGES_BASE }}
           EVENT: ${{ github.event_name }}
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '1' || '' }}
-          WATCH_MIN: ${{ (github.event_name == 'workflow_run' || github.event_name == 'push') && '90' || '10' }}
+          WATCH_MIN: ${{ (github.event_name == 'workflow_run' || github.event_name == 'push') && '90' || '4' }}
+          ONLY_IF_BUSY: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && '1' || '' }}
         run: |
           if [ "$EVENT" = push ] && ! grep -q CHALAO comment_check.txt; then export DRY_RUN=1; fi
           python scripts/comment_helper.py

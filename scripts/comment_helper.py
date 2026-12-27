@@ -5,7 +5,7 @@
    (Instagram allows this for 24 hours after their message). Writing "PDF" again gets it again.
 A comment or chat that already has our answer is never touched again, so no state file is needed.
 4. WATCH_MIN: after the first pass it stays that many minutes and looks again every minute, so new comments get a quick answer.
-Env: IG_ACCESS_TOKEN, IG_USER_ID, WATCH_MIN, DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
+Env: IG_ACCESS_TOKEN, IG_USER_ID, WATCH_MIN, ONLY_IF_BUSY=1 (stay only if somebody was answered), DRY_RUN=1 (only report). Logs show counts only (the repo is public)."""
 import json, os, random, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -144,6 +144,13 @@ def main(max_age=30, quiet=False):
         seen += len(others)
         if not quiet:
             print(f"{name}: {len(others)} comments")
+            try:                                        # does Instagram hide comments from the app? (happens while the app is not Live)
+                total = call("GET", p["media_id"], fields="comments_count").get("comments_count", 0)
+            except IGError:
+                total = 0
+            shown = len(cs) + sum(len(c.get("replies", {}).get("data", [])) for c in cs)
+            if total > shown:
+                say(f"DHYAN DO: reel pe {total} comments hain, app ko sirf {shown} dikhe. Meta app shayad abhi Live nahi hai.")
         if r.get("first_comment") and not own and age_days(p["posted_at"]) < 1.5 and name not in DONE:
             print("  first comment:", "would post" if DRY else "posting")
             if not DRY:
@@ -224,8 +231,8 @@ def watch():
 
 if __name__ == "__main__":
     try:
-        main()
-        if WATCH and not DRY:
+        answered = main()
+        if WATCH and not DRY and (answered or not os.environ.get("ONLY_IF_BUSY")):
             watch()
     except IGError as ex:
         say(f"Check FAIL: {ex}")
