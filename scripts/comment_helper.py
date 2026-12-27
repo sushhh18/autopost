@@ -21,6 +21,7 @@ COMMENT_DAYS = 6.5          # Instagram allows a private reply for 7 days
 PAUSE = float(os.environ.get("PAUSE", "3"))
 WATCH = float(os.environ.get("WATCH_MIN") or 0)
 EVERY = float(os.environ.get("WATCH_EVERY", "60"))      # seconds between two looks
+OWN, OUR_TEXTS = {str(IG_ID)}, set()
 CHATS, MSGS = {}, {}        # chats and messages we already read in this run
 DONE = set()                # answered in this run; Instagram can take a while to show our own replies
 
@@ -50,7 +51,7 @@ def age_days(ts):
 def comments(media):
     out, after = [], None
     for _ in range(20):
-        p = dict(fields="id,text,timestamp,username,replies.limit(50){id,username}", limit=50)
+        p = dict(fields="id,text,timestamp,username,replies.limit(50){id,username,text}", limit=50)
         if after:
             p["after"] = after
         d = call("GET", f"{media}/comments", **p)
@@ -61,9 +62,24 @@ def comments(media):
     return out
 
 
+def answered_before(c, me, ours):
+    """Is one of our replies already under this comment? Instagram often leaves the name out of the list, so the text counts too."""
+    return any((q.get("username") or me).lower() == me or (q.get("text") or "").strip() in ours for q in c.get("replies", {}).get("data", []))
+
+
 def wants(text, words):
     t = f" {re.sub(r'[^0-9a-z\u0900-\u097f]+', ' ', (text or '').lower())} "
     return any(f" {w.lower()} " in t for w in words)
+
+
+def dm_text(r):
+    """With pdf_base.txt in the repo the first DM carries the link itself: Meta lets us send only this one message to most people."""
+    f = ROOT / "pdf_base.txt"
+    base = f.read_text(encoding="utf-8").strip().rstrip("/") if f.exists() else ""
+    if not base or not r.get("pdf"):
+        return r["dm"]
+    keep = [x for x in r["dm"].split("\n") if 'likh kar reply kar do' not in x]
+    return "\n".join(keep).rstrip() + f"\n\n📄 Poori PDF yahan hai, free:\n{base}/{r['pdf'].split('/')[-1]}"
 
 
 def say(line):
@@ -74,23 +90,27 @@ def say(line):
 
 
 def mine(m, me):
-    f = m.get("from") or {}
-    return (f.get("username") or "").lower() == me or str(f.get("id")) == str(IG_ID)
+    """Did we write this message? Names are sometimes missing, so our own ids and our own texts count too."""
+    f, t = m.get("from") or {}, (m.get("message") or "").strip()
+    return (f.get("username") or "").lower() == me or str(f.get("id")) in OWN or (len(t) > 30 and any(t.startswith(x) for x in OUR_TEXTS))
 
 
 def thread(cid, me):
-    """The newest messages of one chat, oldest first. The list gives only ids, so every message is asked for by itself."""
-    out = []
+    """The newest messages of one chat, oldest first; None if nothing changed since our last look.
+    The list gives only ids, so every message is asked for by itself."""
     ids = sorted(call("GET", cid, fields="messages").get("messages", {}).get("data", []), key=lambda m: m.get("created_time", ""), reverse=True)
+    time.sleep(0.4 if PAUSE else 0)
+    if not ids or CHATS.get(cid) == ids[0]["id"]:
+        return None
+    out = []
     for m in ids[:8]:
-        if not m.get("from") or "message" not in m:
-            if m["id"] not in MSGS:
-                MSGS[m["id"]] = call("GET", m["id"], fields="id,created_time,from,to,message")
-                time.sleep(0.5 if PAUSE else 0)          # Instagram allows 2 of these a second
-            m = MSGS[m["id"]]
-        out.append(m)
-        if len(out) == 1 and mine(m, me):                # we wrote last: no need to read the rest
+        if m["id"] not in MSGS:
+            MSGS[m["id"]] = call("GET", m["id"], fields="id,created_time,from,to,message")
+            time.sleep(0.5 if PAUSE else 0)              # Instagram allows 2 of these a second
+        out.append(MSGS[m["id"]])
+        if len(out) == 1 and mine(out[0], me):           # we wrote last: no need to read the rest
             break
+    CHATS[cid] = ids[0]["id"]
     return sorted(out, key=lambda m: m["created_time"])
 
 
@@ -103,15 +123,16 @@ def pdf_replies(rules, me, latest, quiet=False):
     n, waiting = 0, 0
     convs = call("GET", "me/conversations", platform="instagram", limit=50, fields="id,updated_time").get("data", [])
     fresh = [c for c in convs if not c.get("updated_time") or age_days(c["updated_time"]) < 0.95]
-    look = [c for c in fresh if not c.get("updated_time") or CHATS.get(c["id"]) != c["updated_time"]]     # unchanged chats need no second look
-    theirs = 0
-    for conv in look[:40]:
+    look, theirs = 0, 0
+    for conv in fresh[:40]:
         try:
             ms = thread(conv["id"], me)
         except IGError as ex:
             print("  chat not readable:", ex)
             continue
-        CHATS[conv["id"]] = conv.get("updated_time")
+        if ms is None:
+            continue                                    # nothing new in this chat
+        look += 1
         if not ms or mine(ms[-1], me):
             continue                                    # we wrote last: nothing is waiting
         theirs += 1
@@ -127,7 +148,7 @@ def pdf_replies(rules, me, latest, quiet=False):
                 continue                                # a normal chat, not ours to answer
             rule = rules[newest] if newest else pdfs[0]      # they wrote "PDF" on their own: newest reel's guide
         elif not ask:
-            if any(mine(m, me) for m in ms[idx + 1:]):
+            if "http" in (ms[idx].get("message") or "") or any(mine(m, me) for m in ms[idx + 1:]):
                 continue                                # this guide was already sent
             ask = tail[0]
         if age_days(ask["created_time"]) > 0.95 or ask["id"] in DONE:
@@ -141,10 +162,11 @@ def pdf_replies(rules, me, latest, quiet=False):
                 "attachment": {"type": "file", "payload": {"url": f"{PAGES}/{rule['pdf']}"}}}})
             n += 1
         except IGError as ex:
-            print("  PDF not sent:", ex)
+            print(f"  PDF not sent, {age_days(ask['created_time']) * 1440:.0f} min after they wrote; sender name given: {bool((ask.get('from') or {}).get('username'))}; "
+                  f"their messages: {len(tail)}, ours before: {len(ms)}; {ex}")
         time.sleep(PAUSE)
     if look or not quiet:                               # counts only, no names
-        print(f"chats: {len(convs)} seen by the app, {len(look)} new, {theirs} waiting for us, {waiting} want a PDF")
+        print(f"chats: {len(convs)} seen by the app, {len(fresh)} from today, {look} new, {theirs} waiting for us, {waiting} want a PDF")
     return n
 
 
@@ -152,9 +174,12 @@ def main(max_age=30, quiet=False):
     """One look at comments and chats. Returns how many answers went out."""
     rules = json.loads((ROOT / "comment_rules.json").read_text(encoding="utf-8"))
     for name, r in rules.items():
-        if "dm" in r and len(r["dm"].encode()) > 1000:
+        if "dm" in r and len(dm_text(r).encode()) > 1000:
             sys.exit(f"{name}: DM text is over 1000 bytes")
-    me = call("GET", "me", fields="username")["username"].lower()
+    who = call("GET", "me", fields="id,user_id,username")
+    me = who["username"].lower()
+    OWN.update(str(who[k]) for k in ("id", "user_id") if who.get(k))
+    OUR_TEXTS.update(r["dm"][:40] for r in rules.values() if "dm" in r)
     latest = {}
     for p in json.loads((ROOT / "posted.json").read_text(encoding="utf-8")):
         latest[p["item"]] = p
@@ -187,8 +212,8 @@ def main(max_age=30, quiet=False):
                 call("POST", f"{p['media_id']}/comments", message=r["first_comment"])
         if "dm" not in r:
             continue
-        done = {(c.get("username") or "").lower() for c in others
-                if any((q.get("username") or "").lower() == me for q in c.get("replies", {}).get("data", []))}
+        ours = {t.strip() for t in r["reply_ok"] + [r["reply_fail"]]}
+        done = {(c.get("username") or c["id"]).lower() for c in others if answered_before(c, me, ours)}
         todo = []
         for c in sorted(others, key=lambda c: c["timestamp"]):
             u = (c.get("username") or c["id"]).lower()
@@ -205,10 +230,13 @@ def main(max_age=30, quiet=False):
                 break
             DONE.add((name, (c.get("username") or c["id"]).lower()))
             try:
-                call("POST", f"{IG_ID}/messages", body={"recipient": {"comment_id": c["id"]}, "message": {"text": r["dm"]}})
+                call("POST", f"{IG_ID}/messages", body={"recipient": {"comment_id": c["id"]}, "message": {"text": dm_text(r)}})
                 ok = True
             except IGError as ex:
                 ok = False
+                if "/2534023" in str(ex):                # this comment already got its DM: stay quiet
+                    print("  already answered earlier")
+                    continue
                 print("  DM not sent:", ex)
                 if re.match(r"code (4|17|32|613|190|10|200|3)/", str(ex)):   # rate limit, token or permission: stop, retry next run
                     print("::warning::stopped, see the message above")

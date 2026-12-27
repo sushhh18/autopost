@@ -42,6 +42,7 @@ jobs:
             /posted.json
             /comment_helper.on
             /comment_check.txt
+            /pdf_base.txt
             /posted/*/first_comment.txt
       - uses: actions/setup-python@v5
         with:
